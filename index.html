@@ -17,7 +17,7 @@
   --ink:#0c2b33; --ink-2:#3c555d; --muted:#6f7f82; --muted-2:#95a1a2;
   --line:rgba(184,137,59,.48); --line-2:rgba(184,137,59,.24);
   --ok:#1f7a55; --bad:#b23a3a; --warn:#a8650f;
-  --side:276px; --top:66px;
+  --side:276px; --top:62px;
   --f-th:'Sarabun','Leelawadee UI',Tahoma,sans-serif;
   --f-head:'Prompt','Sarabun',sans-serif;
   --f-deco:'Merriweather','Georgia',serif;
@@ -27,7 +27,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  margin:0;font-family:var(--f-th);color:var(--ink);font-size:15.5px;line-height:1.6;min-height:100vh;
+  margin:0;font-family:var(--f-th);color:var(--ink);font-size:15px;line-height:1.5;min-height:100vh;
   background:
     radial-gradient(900px 520px at 70% -10%,rgba(232,201,122,.28),transparent 65%),
     radial-gradient(700px 500px at -5% 105%,rgba(15,74,60,.07),transparent 60%),
@@ -38,20 +38,20 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 ::selection{background:rgba(184,137,59,.3)}
 
-.ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
 .ico .fill{fill:currentColor;stroke:none}
 
 /* Frame & Ornaments */
 .frame{
-  position:relative;border:1px solid rgba(184,137,59,.45);border-radius:16px;
+  position:relative;border:1px solid rgba(184,137,59,.45);border-radius:14px;
   background:linear-gradient(180deg,#fffdf8,#fbf6ea);
-  box-shadow:inset 0 0 0 4px rgba(255,253,248,.9),inset 0 0 0 5px rgba(184,137,59,.16),0 14px 30px -22px rgba(80,60,20,.45);
+  box-shadow:inset 0 0 0 3px rgba(255,253,248,.9),inset 0 0 0 4px rgba(184,137,59,.14),0 12px 26px -20px rgba(80,60,20,.4);
 }
-.frame>.corner{position:absolute;width:var(--cs,60px);height:var(--cs,60px);pointer-events:none;z-index:2;opacity:.85}
-.corner.tl{left:-6px;top:-6px}
-.corner.tr{right:-6px;top:-6px;transform:scaleX(-1)}
-.corner.bl{left:-6px;bottom:-6px;transform:scaleY(-1)}
-.corner.br{right:-6px;bottom:-6px;transform:scale(-1,-1)}
+.frame>.corner{position:absolute;width:var(--cs,52px);height:var(--cs,52px);pointer-events:none;z-index:2;opacity:.82}
+.corner.tl{left:-5px;top:-5px}
+.corner.tr{right:-5px;top:-5px;transform:scaleX(-1)}
+.corner.bl{left:-5px;bottom:-5px;transform:scaleY(-1)}
+.corner.br{right:-5px;bottom:-5px;transform:scale(-1,-1)}
 
 .divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px auto 0;max-width:520px}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
@@ -67,12 +67,12 @@ button,input,select,textarea{font:inherit;color:inherit}
   transition:transform .4s var(--ease);
 }
 .side-scroll{flex:1;overflow-y:auto;padding-bottom:16px}
-.brand{margin:16px 16px 10px;padding:18px 12px 14px;text-align:center;--cs:48px}
-.brand .emblem{width:76px;height:76px;display:block;margin:0 auto 6px}
-.brand .b-kicker{font-family:var(--f-deco);font-size:11.5px;letter-spacing:.26em;color:var(--gold-d);font-weight:700}
-.brand .b-title{font-family:var(--f-head);font-weight:700;font-size:18px;margin:2px 0 0;color:var(--ink);line-height:1.35}
-.brand .b-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-.nav-label{font-family:var(--f-deco);font-size:10px;letter-spacing:.26em;color:#e2c27a;margin:16px 24px 6px}
+.brand{margin:16px 16px 10px;padding:18px 12px 14px;text-align:center;--cs:46px}
+.brand .emblem{width:72px;height:72px;display:block;margin:0 auto 6px}
+.brand .b-kicker{font-family:var(--f-deco);font-size:11px;letter-spacing:.26em;color:var(--gold-d);font-weight:700}
+.brand .b-title{font-family:var(--f-head);font-weight:700;font-size:17.5px;margin:2px 0 0;color:var(--ink);line-height:1.35}
+.brand .b-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.nav-label{font-family:var(--f-deco);font-size:10px;letter-spacing:.26em;color:#e2c27a;margin:14px 24px 6px}
 .nav-item{
   display:flex;align-items:center;gap:12px;padding:10px 12px;margin:4px 12px;border-radius:12px;
   color:#eee6d0;text-decoration:none;position:relative;cursor:pointer;border:0;background:none;
@@ -90,18 +90,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav-item.active::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:linear-gradient(#fff3c6,#d9b765)}
 .nav-item.active .nav-ico{border-color:#e2c27a;background:rgba(226,194,122,.22)}
 .nav-sub{margin:2px 12px 6px 62px;display:flex;flex-direction:column;gap:2px}
-.nav-sub a{font-size:13px;color:rgba(243,235,214,.76);text-decoration:none;padding:4px 8px;border-radius:8px;display:flex;gap:6px;align-items:baseline}
+.nav-sub a{font-size:13px;color:rgba(243,235,214,.76);text-decoration:none;padding:3px 8px;border-radius:8px;display:flex;gap:6px;align-items:baseline}
 .nav-sub a b{color:#e2c27a;font-family:var(--f-head);font-size:12px}
 .nav-sub a:hover{color:#fff;background:rgba(255,255,255,.08)}
 
 .side-foot{padding:12px 14px 16px;border-top:1px solid rgba(243,227,184,.2)}
 .emr-badge{
-  display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:11px;
+  display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:11px;
   background:rgba(255,255,255,.08);border:1px solid rgba(243,227,184,.3);color:#f6eed8;margin-bottom:8px;
 }
-.emr-badge small{font-size:11.5px;color:rgba(243,227,184,.75);display:block}
-.emr-badge b{font-family:var(--f-deco);font-size:18px;color:#fff3c6;letter-spacing:.08em}
-.conn{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(243,235,214,.82);padding:0 4px}
+.emr-badge small{font-size:11px;color:rgba(243,227,184,.75);display:block}
+.emr-badge b{font-family:var(--f-deco);font-size:17px;color:#fff3c6;letter-spacing:.08em}
+.conn{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(243,235,214,.82);padding:0 4px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--muted-2);flex:none}
 .dot.ok{background:#5fd3a2;box-shadow:0 0 0 3px rgba(95,211,162,.22)}
 .dot.bad{background:#ff8585;box-shadow:0 0 0 3px rgba(255,133,133,.22)}
@@ -110,24 +110,24 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* Topbar & Main */
 .topbar{
-  position:sticky;top:0;z-index:50;height:var(--top);margin-left:var(--side);display:flex;align-items:center;gap:12px;padding:0 22px;
-  background:rgba(250,245,236,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2);
+  position:sticky;top:0;z-index:50;height:var(--top);margin-left:var(--side);display:flex;align-items:center;gap:10px;padding:0 18px;
+  background:rgba(250,245,236,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2);
 }
 .topbar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(184,137,59,.6),transparent)}
-.tb-title{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1}
-.tb-title small{font-family:var(--f-deco);font-size:10px;letter-spacing:.2em;color:var(--gold-d);font-weight:700}
-.tb-title b{font-family:var(--f-head);font-size:17.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-title{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1}
+.tb-title small{font-family:var(--f-deco);font-size:9.5px;letter-spacing:.18em;color:var(--gold-d);font-weight:700}
+.tb-title b{font-family:var(--f-head);font-size:16.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prog-pill{
-  display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
-  border:1px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#f3e3b8);color:var(--gold-dd);font-weight:700;font-size:13.5px;
+  display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#f3e3b8);color:var(--gold-dd);font-weight:700;font-size:13px;white-space:nowrap;
 }
 .icon-btn{
-  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);
   background:var(--cream);color:var(--green);cursor:pointer;transition:all .2s;flex:none;
 }
 .icon-btn:hover{background:#fff3d6;border-color:var(--gold);transform:translateY(-1px)}
 #menuBtn{display:none}
-.main{margin-left:var(--side);position:relative;z-index:1;padding:24px clamp(14px,3vw,32px) 90px;max-width:calc(1260px + var(--side))}
+.main{margin-left:var(--side);position:relative;z-index:1;padding:18px clamp(12px,2.6vw,28px) 80px;max-width:calc(1140px + var(--side))}
 .scrim{position:fixed;inset:0;background:rgba(12,43,51,.38);backdrop-filter:blur(2px);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
 
 @media (max-width:1023px){
@@ -138,115 +138,127 @@ button,input,select,textarea{font:inherit;color:inherit}
   #menuBtn{display:grid}
 }
 
-/* Hero */
-.hero-t{position:relative;padding:16px 4px 18px;margin:0 0 18px;border-top:2px solid rgba(184,137,59,.55)}
+/* Hero (Compact) */
+.hero-t{position:relative;padding:10px 4px 12px;margin:0 0 12px;border-top:2px solid rgba(184,137,59,.55)}
 .hero-t::before{content:'';position:absolute;left:0;right:0;top:4px;height:1px;background:rgba(184,137,59,.35)}
-.ht-k{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-deco);font-weight:700;font-size:12px;letter-spacing:.15em;color:var(--gold-d)}
-.ht-k i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
-.hero-t h1{margin:6px 0 4px;font-family:var(--f-head);font-weight:700;font-size:clamp(24px,3.6vw,38px);line-height:1.2;color:var(--ink)}
-.ht-th{font-size:15.5px;color:var(--ink-2)}
-.ht-rule{display:block;width:72px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),#e2c27a);margin-top:12px}
+.ht-k{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--f-deco);font-weight:700;font-size:11px;letter-spacing:.14em;color:var(--gold-d)}
+.ht-k i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.hero-t h1{margin:4px 0 2px;font-family:var(--f-head);font-weight:700;font-size:clamp(21px,3vw,30px);line-height:1.2;color:var(--ink)}
+.ht-th{font-size:13.5px;color:var(--ink-2)}
 
 /* Toolbar & Progress */
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.prog-bar-wrap{flex:1;min-width:220px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.prog-meta{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--ink)}
-.prog-track{height:10px;border-radius:999px;background:rgba(15,74,60,.1);overflow:hidden}
-.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0f4a3c,#2b8c70,#d4a73c);transition:width .35s var(--ease)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.prog-bar-wrap{flex:1;min-width:200px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.prog-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--ink)}
+.prog-track{height:8px;border-radius:999px;background:rgba(15,74,60,.1);overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0f4a3c,#2b8c70,#d4a73c);transition:width .3s var(--ease)}
 
-/* Category & Checklist Row */
-.cat-sec{margin-bottom:24px;padding:20px clamp(14px,2.2vw,24px);--cs:54px}
-.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+/* Compact Category & Single-Row Checklist */
+.cat-sec{margin-bottom:12px;padding:12px 14px;--cs:38px}
+.cat-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
 .cat-no{
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;
-  font-family:var(--f-deco);font-weight:700;font-size:16px;color:#f6e7bf;
-  background:linear-gradient(180deg,#17604d,#0f4a3c);box-shadow:0 4px 10px -4px rgba(11,58,48,.6);
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-family:var(--f-deco);font-weight:700;font-size:12.5px;color:#f6e7bf;
+  background:linear-gradient(180deg,#17604d,#0f4a3c);
 }
-.cat-head h3{margin:0;font-family:var(--f-head);font-size:18.5px;font-weight:700;color:var(--ink);flex:1}
-.cat-cnt{font-size:13px;font-weight:600;color:var(--green);background:var(--green-xl);padding:3px 11px;border-radius:999px}
+.cat-head h3{margin:0;font-family:var(--f-head);font-size:15px;font-weight:700;color:var(--ink);flex:1;line-height:1.3}
+.cat-cnt{font-size:12px;font-weight:700;color:var(--green);background:var(--green-xl);padding:2px 9px;border-radius:999px;white-space:nowrap}
 
-.chk-list{display:grid;gap:10px}
+.chk-list{display:grid;gap:5px}
 .chk-row{
   display:grid;
-  grid-template-columns: 56px 32px 34px minmax(180px, 1.4fr) auto minmax(140px, 1fr);
-  gap:12px;align-items:center;
-  padding:10px 14px;border-radius:14px;
-  background:#fffdf8;border:1px solid rgba(184,137,59,.32);
-  transition:all .2s;cursor:pointer;
+  grid-template-columns: 38px 26px 28px minmax(0, 1fr);
+  gap:8px;align-items:center;
+  padding:5px 10px;border-radius:10px;
+  background:#fffdf8;border:1px solid rgba(184,137,59,.28);
+  transition:background .15s,border-color .15s;cursor:pointer;
 }
-.chk-row:hover{border-color:var(--gold);background:#fff9ec;transform:translateY(-1px)}
-.chk-row.checked{background:#f1f8f4;border-color:rgba(31,122,85,.45)}
+.chk-row:hover{border-color:var(--gold);background:#fff9ec}
+.chk-row.checked{background:#eef7f2;border-color:rgba(31,122,85,.42)}
 .chk-row.checked .item-name{text-decoration:line-through;color:var(--muted)}
 
 .item-thumb{
-  width:54px;height:54px;border-radius:50%;overflow:hidden;
-  border:2px solid #d9bd7c;background:radial-gradient(circle at 35% 30%,#fffaf0,#f1e2bd);
+  width:36px;height:36px;border-radius:50%;overflow:hidden;
+  border:1.5px solid #d9bd7c;background:radial-gradient(circle at 35% 30%,#fffaf0,#f1e2bd);
   display:grid;place-items:center;color:var(--gold-d);flex:none;
-  box-shadow:0 3px 8px rgba(80,60,20,.12);position:relative;
+  cursor:zoom-in;transition:transform .15s,box-shadow .15s;position:relative;
 }
+.item-thumb:hover{transform:scale(1.1);box-shadow:0 0 0 3px rgba(184,137,59,.28)}
 .item-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.item-thumb .ico{width:24px;height:24px}
+.item-thumb .ico{width:17px;height:17px}
 
 .item-box{display:grid;place-items:center}
-.item-box input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);cursor:pointer;border-radius:6px;margin:0}
+.item-box input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);cursor:pointer;margin:0}
 
 .item-num{
-  font-family:var(--f-deco);font-weight:700;font-size:14.5px;color:var(--gold-d);
-  text-align:center;background:rgba(184,137,59,.12);border-radius:8px;padding:4px 0;
+  font-family:var(--f-deco);font-weight:700;font-size:12.5px;color:var(--gold-d);
+  text-align:center;background:rgba(184,137,59,.12);border-radius:6px;padding:2px 0;
 }
 
-.item-main{min-width:0}
-.item-name{font-family:var(--f-head);font-weight:600;font-size:15.5px;color:var(--ink);line-height:1.4}
-.item-sub{font-size:13px;color:var(--ink-2);line-height:1.4;margin-top:2px}
-
-.item-qty{
-  font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--green);
-  background:var(--green-xl);border:1px solid rgba(15,74,60,.2);
-  padding:5px 12px;border-radius:999px;white-space:nowrap;text-align:center;
-}
-
-.item-note{font-size:13px;color:var(--muted);line-height:1.4;text-align:right}
-.item-note span{display:inline-block;background:#fbf6ea;border:1px solid rgba(184,137,59,.28);padding:3px 10px;border-radius:8px}
-
-@media (max-width:860px){
-  .chk-row{grid-template-columns: 50px 28px 32px 1fr auto;gap:10px;padding:10px 12px}
-  .item-note{grid-column:4 / -1;text-align:left;margin-top:-2px}
-}
-@media (max-width:480px){
-  .chk-row{grid-template-columns: 46px 26px 28px 1fr;gap:8px}
-  .item-qty{grid-column:4 / -1;justify-self:start}
-  .item-note{grid-column:4 / -1}
+.item-name{
+  font-family:var(--f-head);font-weight:500;font-size:14.5px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
 /* Interactive Tray Map */
-.tray-sec{padding:24px clamp(14px,2.5vw,28px);margin-top:28px;--cs:64px}
-.tray-head{text-align:center;margin-bottom:18px}
-.tray-head .kicker{font-family:var(--f-deco);font-size:11.5px;letter-spacing:.22em;color:var(--gold-d);font-weight:700}
-.tray-head h2{margin:4px 0;font-family:var(--f-head);font-size:22px;color:var(--ink)}
-.tray-head p{margin:0;font-size:14px;color:var(--ink-2)}
+.tray-sec{padding:20px clamp(14px,2.5vw,24px);margin-top:22px;--cs:56px}
+.tray-head{text-align:center;margin-bottom:12px}
+.tray-head .kicker{font-family:var(--f-deco);font-size:11px;letter-spacing:.2em;color:var(--gold-d);font-weight:700}
+.tray-head h2{margin:3px 0;font-family:var(--f-head);font-size:20px;color:var(--ink)}
+.tray-head p{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+/* ปุ่มสวิตช์เปิด-ปิดจุดตัวเลขแบบมืออาชีพ */
+.tray-bar{
+  display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 12px;
+}
+.pin-switch{
+  display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;
+  background:#fffdf8;border:1px solid var(--line);box-shadow:0 4px 12px -6px rgba(11,58,48,.22);
+  cursor:pointer;user-select:none;transition:border-color .2s,background .2s;font-size:13.5px;font-weight:600;color:var(--ink);
+}
+.pin-switch:hover{border-color:var(--gold);background:#fff9ec}
+.pin-switch input{position:absolute;opacity:0;pointer-events:none}
+.sw-track{
+  width:38px;height:22px;border-radius:999px;background:#cfd6d5;position:relative;transition:background .25s;flex:none;
+}
+.sw-track::after{
+  content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform .25s var(--ease);
+}
+.pin-switch input:checked + .sw-track{background:linear-gradient(180deg,#1b6a55,#0f4a3c)}
+.pin-switch input:checked + .sw-track::after{transform:translateX(16px)}
 
 .tray-stage{
-  position:relative;max-width:920px;margin:16px auto 0;border-radius:16px;overflow:visible;
-  border:2px solid var(--gold);background:#fffdf8;box-shadow:0 18px 36px -18px rgba(11,58,48,.35);
+  position:relative;max-width:900px;margin:0 auto;border-radius:14px;overflow:visible;
+  border:2px solid var(--gold);background:#fffdf8;box-shadow:0 16px 32px -18px rgba(11,58,48,.35);
 }
-.tray-img-wrap{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#f4ede0;min-height:280px;display:grid;place-items:center}
+.tray-img-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#f4ede0;min-height:240px;display:grid;place-items:center}
 .tray-img-wrap img{width:100%;height:auto;display:block;user-select:none}
-.tray-empty{padding:48px 20px;text-align:center;color:var(--muted)}
+.tray-empty{padding:40px 20px;text-align:center;color:var(--muted)}
 
+/* จุดตัวเลขโปร่งใส ไม่บังอุปกรณ์ */
 .pin{
   position:absolute;transform:translate(-50%,-50%);z-index:10;
-  width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(180deg,#1b6a55,#0f4a3c);color:#fff3c6;
-  border:2.5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 3px rgba(184,137,59,.6);
-  font-family:var(--f-deco);font-weight:700;font-size:13px;
-  display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s;
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(15, 74, 60, 0.36);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  color:#ffffff;text-shadow:0 1px 3px rgba(0,0,0,.75);
+  border:1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+  font-family:var(--f-deco);font-weight:700;font-size:11.5px;
+  display:grid;place-items:center;cursor:pointer;
+  transition:transform .2s var(--ease), background .2s, opacity .25s, box-shadow .2s;
 }
-.pin::after{
-  content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(184,137,59,.75);
-  animation:pulsePin 2s ease-out infinite;pointer-events:none;
+.pin:hover,.pin.active{
+  transform:translate(-50%,-50%) scale(1.24);
+  background:rgba(184, 137, 59, 0.92);
+  border-color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.4), 0 0 0 3px rgba(243,227,184,.55);
+  z-index:20;
 }
-@keyframes pulsePin{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}
-.pin:hover,.pin.active{transform:translate(-50%,-50%) scale(1.18);background:linear-gradient(180deg,#d4a73c,#9a7023);color:#fff;z-index:20}
+.tray-stage.pins-hidden .pin{
+  opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.5);
+}
 
 .pin-card{
   position:absolute;z-index:30;width:min(300px,82vw);
@@ -256,56 +268,56 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 @keyframes popIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 .pin-arrow{display:flex;align-items:center;gap:6px;font-family:var(--f-deco);font-size:11px;color:var(--gold-d);font-weight:700;margin-bottom:6px}
-.pin-arrow svg{width:18px;height:18px;color:var(--green)}
+.pin-arrow svg{width:17px;height:17px;color:var(--green)}
 .pin-card-body{display:flex;gap:10px;align-items:flex-start}
-.pin-card-img{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none;background:#f6ecd6}
-.pin-card h4{margin:0 0 3px;font-family:var(--f-head);font-size:15px;color:var(--ink);line-height:1.35}
+.pin-card-img{width:54px;height:54px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none;background:#f6ecd6}
+.pin-card h4{margin:0 0 3px;font-family:var(--f-head);font-size:14.5px;color:var(--ink);line-height:1.35}
 .pin-card .p-qty{display:inline-block;font-size:12px;font-weight:700;color:var(--green);background:var(--green-xl);padding:2px 8px;border-radius:999px;margin-bottom:4px}
-.pin-card p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.45}
+.pin-card p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
 
 /* Patient Prep & Billing (Bottom Section) */
-.protocol-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:28px}
+.protocol-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:22px}
 @media (max-width:860px){.protocol-grid{grid-template-columns:1fr}}
-.prep-box{padding:18px 20px;--cs:46px}
-.prep-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.prep-box{padding:16px 18px;--cs:44px}
+.prep-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .prep-badge{
-  font-family:var(--f-deco);font-size:11px;letter-spacing:.16em;color:#f3e3b8;
-  padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#17604d,#0f4a3c);font-weight:700;
+  font-family:var(--f-deco);font-size:10.5px;letter-spacing:.15em;color:#f3e3b8;
+  padding:4px 11px;border-radius:999px;background:linear-gradient(180deg,#17604d,#0f4a3c);font-weight:700;
 }
-.prep-head h3{margin:0;font-family:var(--f-head);font-size:18px;color:var(--ink)}
-.prep-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prep-head h3{margin:0;font-family:var(--f-head);font-size:17px;color:var(--ink)}
+.prep-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (max-width:600px){.prep-steps{grid-template-columns:1fr}}
 .p-step{
-  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;
+  display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:11px;
   background:#fffaf0;border:1px solid rgba(184,137,59,.35);cursor:pointer;transition:all .2s;
 }
 .p-step:hover{border-color:var(--gold);background:#fff4db}
 .p-step.done{background:#eef7f2;border-color:rgba(31,122,85,.45)}
-.p-step input{width:19px;height:19px;accent-color:var(--green);margin-top:2px;flex:none;cursor:pointer}
-.p-step b{display:block;font-size:14.5px;color:var(--ink);line-height:1.35}
-.p-step small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.p-step input{width:18px;height:18px;accent-color:var(--green);margin-top:2px;flex:none;cursor:pointer}
+.p-step b{display:block;font-size:14px;color:var(--ink);line-height:1.3}
+.p-step small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
 
 .emr-box{
-  padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;--cs:46px;
+  padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;--cs:44px;
   background:linear-gradient(165deg,#17604d 0%,#0f4a3c 70%,#0b3a30 100%);color:#fbf3df;border-color:#0b3a30;
 }
 .emr-box .emr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.emr-box .emr-tag{font-family:var(--f-deco);font-size:11px;letter-spacing:.18em;color:#e2c27a}
-.emr-box .emr-code{font-family:var(--f-deco);font-weight:900;font-size:32px;color:#fff3c6;line-height:1.1;margin:4px 0}
-.emr-box p{margin:4px 0 10px;font-size:14px;color:#e8dfc8;line-height:1.5}
+.emr-box .emr-tag{font-family:var(--f-deco);font-size:10.5px;letter-spacing:.16em;color:#e2c27a}
+.emr-box .emr-code{font-family:var(--f-deco);font-weight:900;font-size:30px;color:#fff3c6;line-height:1.1;margin:4px 0}
+.emr-box p{margin:4px 0 10px;font-size:13.5px;color:#e8dfc8;line-height:1.45}
 .emr-chk{
   display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:10px;
-  background:rgba(255,255,255,.1);border:1px solid rgba(243,227,184,.35);cursor:pointer;font-size:13.5px;font-weight:600;
+  background:rgba(255,255,255,.1);border:1px solid rgba(243,227,184,.35);cursor:pointer;font-size:13px;font-weight:600;
 }
-.emr-chk input{width:18px;height:18px;accent-color:#e2c27a}
+.emr-chk input{width:17px;height:17px;accent-color:#e2c27a}
 
 /* Buttons */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;
-  border-radius:12px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:14.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;
+  border-radius:11px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:14px;
   line-height:1.2;transition:all .2s;text-decoration:none;white-space:nowrap;
 }
-.btn .ico{width:18px;height:18px}
+.btn .ico{width:17px;height:17px}
 .btn:active{transform:translateY(1px)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .btn-gold{color:#f8ecc8;background:linear-gradient(180deg,#1b6a55 0%,#0f4a3c 100%);border-color:#0b3a30;box-shadow:0 8px 18px -10px rgba(11,58,48,.7)}
@@ -315,82 +327,86 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-line{color:var(--ink);border-color:#d9c08a;background:#fffdf8}
 .btn-line:hover{background:#fff3d6}
 .btn-danger{color:#fff;background:linear-gradient(180deg,#c94a4a,#9b2c2c);border-color:#7a2020}
-.btn-sm{padding:7px 13px;font-size:13.5px;border-radius:10px}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
 
 /* Settings View */
-.set-panel{padding:22px clamp(14px,2.4vw,26px);margin-bottom:22px;--cs:54px}
-.set-panel h3{margin:0 0 4px;font-family:var(--f-head);font-size:19px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.set-panel{padding:20px clamp(14px,2.2vw,24px);margin-bottom:20px;--cs:50px}
+.set-panel h3{margin:0 0 4px;font-family:var(--f-head);font-size:18px;color:var(--ink);display:flex;align-items:center;gap:8px}
 .set-panel h3 .ico{color:var(--gold-d)}
-.set-panel .hint{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.set-panel .hint{margin:0 0 12px;font-size:13px;color:var(--muted)}
 
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
-.field label{font-size:13.5px;color:var(--ink-2);font-weight:600}
-.inp{width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(184,137,59,.42);background:#fffdf8;color:var(--ink);outline:0}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:13px;color:var(--ink-2);font-weight:600}
+.inp{width:100%;padding:8px 11px;border-radius:9px;border:1px solid rgba(184,137,59,.42);background:#fffdf8;color:var(--ink);outline:0}
 .inp:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,74,60,.14)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:600px){.row2{grid-template-columns:1fr}}
 
 /* Pin Editor */
-.editor-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+.editor-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
 @media (max-width:960px){.editor-grid{grid-template-columns:1fr}}
 .edit-canvas{
   position:relative;border-radius:14px;overflow:hidden;border:2px dashed var(--gold);
-  background:#f4ede0;min-height:280px;cursor:crosshair;user-select:none;
+  background:#f4ede0;min-height:260px;cursor:crosshair;user-select:none;
 }
 .edit-canvas img{width:100%;height:auto;display:block;pointer-events:none}
 .edit-pin{
-  position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;
-  background:#0f4a3c;color:#fff3c6;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);
-  font-family:var(--f-deco);font-weight:700;font-size:12.5px;display:grid;place-items:center;
+  position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;
+  background:rgba(15, 74, 60, 0.45);backdrop-filter:blur(2px);
+  color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7);border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);
+  font-family:var(--f-deco);font-weight:700;font-size:11.5px;display:grid;place-items:center;
   cursor:grab;z-index:5;
 }
-.edit-pin.sel{background:#c98a1e;transform:translate(-50%,-50%) scale(1.2);z-index:10;box-shadow:0 0 0 4px rgba(201,138,30,.35)}
-.pin-list{display:grid;gap:8px;max-height:460px;overflow-y:auto;padding-right:4px}
+.edit-pin.sel{background:rgba(201,138,30,.95);transform:translate(-50%,-50%) scale(1.25);z-index:10;box-shadow:0 0 0 4px rgba(201,138,30,.35)}
+.pin-list{display:grid;gap:7px;max-height:440px;overflow-y:auto;padding-right:4px}
 .pin-item-card{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 12px;border-radius:11px;border:1px solid var(--line-2);background:#fffdf8;cursor:pointer;
+  padding:8px 11px;border-radius:10px;border:1px solid var(--line-2);background:#fffdf8;cursor:pointer;
 }
 .pin-item-card.sel{border-color:var(--gold);background:#fff7e3}
 
-/* Table */
-.tbl-wrap{overflow:auto;border-radius:12px;border:1px solid rgba(184,137,59,.35);background:#fffdf8}
-table.dt{width:100%;border-collapse:collapse;font-size:14px}
-table.dt th{background:var(--green);color:#f3e3b8;text-align:left;padding:10px 12px;font-family:var(--f-head);font-weight:500;white-space:nowrap}
-table.dt td{padding:9px 12px;border-bottom:1px solid rgba(184,137,59,.18);vertical-align:middle}
+/* Table in Settings */
+.tbl-wrap{overflow:auto;border-radius:11px;border:1px solid rgba(184,137,59,.35);background:#fffdf8}
+table.dt{width:100%;border-collapse:collapse;font-size:13.5px}
+table.dt th{background:var(--green);color:#f3e3b8;text-align:left;padding:9px 11px;font-family:var(--f-head);font-weight:500;white-space:nowrap}
+table.dt td{padding:8px 11px;border-bottom:1px solid rgba(184,137,59,.18);vertical-align:middle}
 table.dt tr:hover td{background:#fbf4e2}
-.mini-thumb{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);background:#f6ecd6;display:grid;place-items:center;overflow:hidden}
+.mini-thumb{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);background:#f6ecd6;display:grid;place-items:center;overflow:hidden}
 .mini-thumb img{width:100%;height:100%;object-fit:cover}
 
-/* Modal & Toast */
+/* Modal & Item Detail Popup */
 .modal-wrap{
   position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:rgba(12,43,51,.55);backdrop-filter:blur(4px);animation:fadeIn .2s both;
+  background:rgba(12,43,51,.58);backdrop-filter:blur(4px);animation:fadeIn .18s both;
 }
 @keyframes fadeIn{from{opacity:0}}
 .modal{
-  position:relative;width:min(620px,100%);max-height:90vh;display:flex;flex-direction:column;
+  position:relative;width:min(540px,100%);max-height:90vh;display:flex;flex-direction:column;
   border-radius:16px;background:linear-gradient(180deg,#fffdf8,#f8efd8);color:var(--ink);
-  border:1.5px solid var(--gold);box-shadow:0 30px 60px -15px rgba(0,0,0,.55);
+  border:1.5px solid var(--gold);box-shadow:0 30px 60px -15px rgba(0,0,0,.55);overflow:hidden;
 }
-.m-head{padding:20px 24px 8px;text-align:center}
-.m-head h3{margin:2px 0 0;font-family:var(--f-head);font-size:20px}
-.m-body{padding:10px 24px;overflow-y:auto;flex:1}
-.m-foot{padding:12px 24px 18px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #ead9ab}
+.m-head{padding:18px 22px 8px;text-align:center}
+.m-head h3{margin:2px 0 0;font-family:var(--f-head);font-size:18.5px}
+.m-body{padding:10px 22px 14px;overflow-y:auto;flex:1}
+.m-foot{padding:10px 22px 16px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #ead9ab}
+
+.detail-img-box{
+  width:100%;max-height:260px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);
+  background:#f4ede0;display:grid;place-items:center;margin-bottom:14px;min-height:140px;color:var(--muted);
+}
+.detail-img-box img{width:100%;max-height:260px;object-fit:contain;display:block;background:#fff}
+.detail-kv{display:grid;gap:8px}
+.detail-row{display:flex;gap:10px;align-items:baseline;padding:7px 11px;border-radius:10px;background:#fffdf8;border:1px solid rgba(184,137,59,.25)}
+.detail-row small{color:var(--muted);font-weight:600;min-width:86px;flex:none;font-size:12.5px}
+.detail-row b,.detail-row span{font-size:14.5px;color:var(--ink);line-height:1.45}
 
 #toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,440px);pointer-events:none}
 .toast{
-  display:flex;gap:10px;align-items:center;padding:11px 18px;border-radius:14px;
+  display:flex;gap:10px;align-items:center;padding:10px 16px;border-radius:12px;
   background:linear-gradient(180deg,#17604d,#0f4a3c);border:1px solid #0b3a30;color:#fbf3df;
-  box-shadow:0 16px 32px -14px rgba(11,58,48,.7);font-size:14px;pointer-events:auto;
+  box-shadow:0 16px 32px -14px rgba(11,58,48,.7);font-size:13.5px;pointer-events:auto;
 }
 .toast.bad{background:linear-gradient(180deg,#9b3030,#7a2323);border-color:#7a2323}
-
-@media print{
-  .sidebar,.topbar,.no-print,#toasts,.tray-sec{display:none!important}
-  .main{margin:0;padding:0;max-width:none}
-  body{background:#fff}
-  .frame{box-shadow:none;border:1px solid #ccc}
-}
 </style>
 </head>
 <body>
@@ -460,9 +476,9 @@ table.dt tr:hover td{background:#fbf4e2}
   <button class="icon-btn" id="menuBtn" aria-label="เปิดเมนู"></button>
   <div class="tb-title">
     <small id="tbKicker">HEMODIALYSIS PROCEDURE CHECKLIST</small>
-    <b id="tbTitle">รายการเตรียมอุปกรณ์ใส่สายสวนหลอดเลือดดำชั่วคราว (DLC)</b>
+    <b id="tbTitle">รายการเตรียมอุปกรณ์ใส่สาย DLC</b>
   </div>
-  <div class="prog-pill" id="topProg">0 / 0 รายการ</div>
+  <div class="prog-pill" id="topProg">0 / 0</div>
   <button class="icon-btn" id="syncBtn" title="ซิงก์ข้อมูลล่าสุด"></button>
 </header>
 
@@ -491,7 +507,6 @@ const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   save: '<path d="M5 3.5h11l3.5 3.5v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M8 3.5v5h7v-5M8 20.5v-6h8v6"/>',
   reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
-  print: '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
   alert: '<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.2"/>'
 };
 const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.img}</svg>`;
@@ -528,9 +543,9 @@ const State = {
   items: [],
   trayImage: '',
   pins: [],
-  logs: [],
   checked: {},
   prepChecked: {},
+  showPins: true,
   activePinId: null,
   selectedEditPinId: null
 };
@@ -544,7 +559,7 @@ function toast(msg, type = 'ok') {
   el.className = 'toast' + (type === 'bad' ? ' bad' : '');
   el.innerHTML = ico(type === 'bad' ? 'alert' : 'check') + `<span>${esc(msg)}</span>`;
   $('#toasts').appendChild(el);
-  setTimeout(() => el.remove(), type === 'bad' ? 5000 : 3000);
+  setTimeout(() => el.remove(), type === 'bad' ? 5000 : 2800);
 }
 
 function setConn(status, text) {
@@ -552,7 +567,6 @@ function setConn(status, text) {
   $('#connText').textContent = text;
 }
 
-// แปลงลิงก์ Google Drive เก่า (ถ้ามี) ให้เป็น thumbnail ที่แสดงบน GitHub ได้ชัวร์
 function fixImgUrl(u) {
   if (!u) return '';
   const m = String(u).match(/(?:id=|\/d\/)([a-zA-Z0-9_-]{20,})/);
@@ -584,8 +598,7 @@ async function syncFromSheet(silent = false) {
     State.items = (res.items && res.items.length ? res.items : JSON.parse(JSON.stringify(DEFAULT_ITEMS))).map(it => ({ ...it, img: fixImgUrl(it.img) }));
     State.trayImage = fixImgUrl(res.trayImage || '');
     State.pins = (res.pins || []).map(p => ({ ...p, img: fixImgUrl(p.img) }));
-    State.logs = res.logs || [];
-    localStorage.setItem(LS_KEY, JSON.stringify({ items: State.items, trayImage: State.trayImage, pins: State.pins, logs: State.logs }));
+    localStorage.setItem(LS_KEY, JSON.stringify({ items: State.items, trayImage: State.trayImage, pins: State.pins }));
     setConn('ok', 'เชื่อมต่อ Google Sheet แล้ว');
     if (!silent) toast('อัปเดตข้อมูลล่าสุดแล้ว');
   } catch (err) {
@@ -595,7 +608,6 @@ async function syncFromSheet(silent = false) {
       State.items = c.items || JSON.parse(JSON.stringify(DEFAULT_ITEMS));
       State.trayImage = c.trayImage || '';
       State.pins = c.pins || [];
-      State.logs = c.logs || [];
     } else {
       State.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
     }
@@ -606,7 +618,7 @@ async function syncFromSheet(silent = false) {
 }
 
 async function saveAllToSheet(silent = false) {
-  localStorage.setItem(LS_KEY, JSON.stringify({ items: State.items, trayImage: State.trayImage, pins: State.pins, logs: State.logs }));
+  localStorage.setItem(LS_KEY, JSON.stringify({ items: State.items, trayImage: State.trayImage, pins: State.pins }));
   setConn('busy', 'กำลังบันทึก...');
   try {
     await callApi('saveAll', { items: State.items, trayImage: State.trayImage, pins: State.pins });
@@ -662,7 +674,7 @@ function getCategories() {
 function updateProgressUI() {
   const total = State.items.length;
   const done = State.items.filter(i => State.checked[i.id]).length;
-  $('#topProg').textContent = `${done} / ${total} รายการ`;
+  $('#topProg').textContent = `${done} / ${total}`;
   const fill = $('#mainProgFill');
   const txt = $('#mainProgText');
   if (fill) fill.style.width = total ? `${Math.round(done / total * 100)}%` : '0%';
@@ -682,7 +694,7 @@ function render() {
   updateProgressUI();
   if (State.page === 'home') {
     $('#tbKicker').textContent = 'HEMODIALYSIS PROCEDURE CHECKLIST';
-    $('#tbTitle').textContent = 'รายการเตรียมอุปกรณ์ใส่สายสวนหลอดเลือดดำชั่วคราว (DLC)';
+    $('#tbTitle').textContent = 'รายการเตรียมอุปกรณ์ใส่สาย DLC';
     $('#view').innerHTML = renderHomeView();
     bindHomeEvents();
   } else {
@@ -695,7 +707,7 @@ function render() {
 }
 
 // =========================================================================
-// หน้าหลัก: 1) อุปกรณ์ 6 หมวด -> 2) ภาพจัดเรียง -> 3) เตรียมผู้ป่วย & รหัส 71420 (ล่างสุด)
+// หน้าหลัก
 // =========================================================================
 function renderHomeView() {
   const cats = getCategories();
@@ -708,21 +720,18 @@ function renderHomeView() {
   <section class="hero-t">
     <div class="ht-k"><span>HEMODIALYSIS UNIT</span><i></i><span>DOUBLE LUMEN CATHETER (DLC)</span></div>
     <h1>การเตรียมอุปกรณ์ใส่สาย DLC</h1>
-    <div class="ht-th">ตรวจสอบอุปกรณ์ให้ครบถ้วนพร้อมใช้งานข้างเตียง · แตะที่รายการเพื่อเช็กถูก</div>
-    <span class="ht-rule"></span>
+    <div class="ht-th">แตะรายการเพื่อเช็กถูก · แตะที่รูปวงกลมเพื่อดูรายละเอียดและจำนวน</div>
   </section>
 
-  <div class="toolbar no-print">
+  <div class="toolbar">
     <div class="prog-bar-wrap">
       <div class="prog-meta">
         <span id="mainProgText">เช็กอุปกรณ์แล้ว ${done} จาก ${total} รายการ (${pct}%)</span>
-        <span style="color:var(--green)">${pct === 100 ? '✓ อุปกรณ์ครบพร้อมใช้งาน' : ''}</span>
+        <span style="color:var(--green)">${pct === 100 ? '✓ ครบแล้ว' : ''}</span>
       </div>
       <div class="prog-track"><div class="prog-fill" id="mainProgFill" style="width:${pct}%"></div></div>
     </div>
     <button class="btn btn-ghost btn-sm" id="btnResetChk">${ico('reset')}ล้างการเช็ก</button>
-    <button class="btn btn-ghost btn-sm" onclick="window.print()">${ico('print')}พิมพ์ใบเช็ก</button>
-    <button class="btn btn-gold btn-sm" id="btnSaveLog">${ico('save')}บันทึกผลการเตรียม</button>
   </div>
 
   ${cats.map(cat => {
@@ -732,7 +741,7 @@ function renderHomeView() {
       <div class="cat-head">
         <div class="cat-no">${cat.no}</div>
         <h3>${esc(cat.name)}</h3>
-        <span class="cat-cnt">${catDone} / ${cat.items.length}</span>
+        <span class="cat-cnt">${catDone}/${cat.items.length}</span>
       </div>
       <div class="chk-list">
         ${cat.items.map(item => {
@@ -740,19 +749,14 @@ function renderHomeView() {
           const isChk = !!State.checked[item.id];
           return `
           <div class="chk-row ${isChk ? 'checked' : ''}" data-item-id="${esc(item.id)}">
-            <div class="item-thumb" title="รูปตัวอย่างอุปกรณ์">
+            <div class="item-thumb" data-open-detail="${esc(item.id)}" title="แตะเพื่อดูรายละเอียด">
               ${item.img ? `<img src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer">` : ico('img')}
             </div>
             <div class="item-box">
               <input type="checkbox" ${isChk ? 'checked' : ''} aria-label="เช็ก ${esc(item.name)}">
             </div>
             <div class="item-num">${runningIndex}</div>
-            <div class="item-main">
-              <div class="item-name">${esc(item.name)}</div>
-              ${item.detail ? `<div class="item-sub">${esc(item.detail)}</div>` : ''}
-            </div>
-            <div class="item-qty">${esc(item.qty)}</div>
-            <div class="item-note">${item.note ? `<span>${esc(item.note)}</span>` : ''}</div>
+            <div class="item-name">${esc(item.name)}</div>
           </div>`;
         }).join('')}
       </div>
@@ -764,11 +768,20 @@ function renderHomeView() {
     <div class="tray-head">
       <div class="kicker">EQUIPMENT LAYOUT & INTERACTIVE GUIDE</div>
       <h2>ภาพการจัดเรียงอุปกรณ์ใส่สาย DLC ทั้งหมด</h2>
-      <p>นำเมาส์ไปวาง หรือแตะที่จุดหมายเลขบนภาพ เพื่อดูลูกศรชี้รายละเอียดและรูปภาพของอุปกรณ์แต่ละตำแหน่ง</p>
+      <p>นำเมาส์ไปวาง หรือแตะที่จุดหมายเลขบนภาพ เพื่อดูลูกศรชี้รายละเอียด</p>
       ${divider()}
     </div>
 
-    <div class="tray-stage" id="trayStage">
+    ${State.trayImage && State.pins.length ? `
+    <div class="tray-bar">
+      <label class="pin-switch">
+        <input type="checkbox" id="togglePins" ${State.showPins ? 'checked' : ''}>
+        <span class="sw-track"></span>
+        <span>แสดงจุดตัวเลขอุปกรณ์ (${State.pins.length} จุด)</span>
+      </label>
+    </div>` : ''}
+
+    <div class="tray-stage ${State.showPins ? '' : 'pins-hidden'}" id="trayStage">
       <div class="tray-img-wrap" id="trayImgWrap">
         ${State.trayImage
           ? `<img src="${esc(State.trayImage)}" alt="ภาพการจัดเรียงอุปกรณ์ใส่สาย DLC" referrerpolicy="no-referrer">`
@@ -825,6 +838,34 @@ function renderHomeView() {
   `;
 }
 
+function openItemDetailModal(item) {
+  const w = document.createElement('div');
+  w.className = 'modal-wrap';
+  w.innerHTML = `
+    <div class="modal">
+      <div class="m-head"><h3>${esc(item.name)}</h3></div>
+      <div class="m-body">
+        <div class="detail-img-box">
+          ${item.img
+            ? `<img src="${esc(item.img)}" alt="${esc(item.name)}" referrerpolicy="no-referrer">`
+            : `<div style="text-align:center;padding:24px">${ico('img')}<div style="font-size:13px;margin-top:6px">ยังไม่มีรูปตัวอย่างอุปกรณ์</div></div>`}
+        </div>
+        <div class="detail-kv">
+          <div class="detail-row"><small>หมวดหมู่</small><span>หมวด ${item.catNo}: ${esc(item.catName || '')}</span></div>
+          <div class="detail-row"><small>จำนวน</small><b style="color:var(--green)">${esc(item.qty || '-')}</b></div>
+          ${item.detail ? `<div class="detail-row"><small>รายละเอียด</small><span>${esc(item.detail)}</span></div>` : ''}
+          ${item.note ? `<div class="detail-row"><small>หมายเหตุ</small><span>${esc(item.note)}</span></div>` : ''}
+        </div>
+      </div>
+      <div class="m-foot">
+        <button class="btn btn-gold btn-sm" id="dClose">ปิดหน้าต่าง</button>
+      </div>
+    </div>`;
+  $('#modalRoot').appendChild(w);
+  w.addEventListener('click', e => { if (e.target === w) w.remove(); });
+  $('#dClose').onclick = () => w.remove();
+}
+
 function bindHomeEvents() {
   $$('[data-prep]').forEach(cb => {
     cb.addEventListener('change', () => {
@@ -833,8 +874,17 @@ function bindHomeEvents() {
     });
   });
 
+  $$('[data-open-detail]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      const item = State.items.find(i => i.id === el.dataset.openDetail);
+      if (item) openItemDetailModal(item);
+    });
+  });
+
   $$('.chk-row').forEach(row => {
     row.addEventListener('click', e => {
+      if (e.target.closest('[data-open-detail]')) return;
       const id = row.dataset.itemId;
       const cb = row.querySelector('input[type=checkbox]');
       if (e.target !== cb) cb.checked = !cb.checked;
@@ -844,7 +894,7 @@ function bindHomeEvents() {
       const sec = row.closest('.cat-sec');
       const totalInCat = sec.querySelectorAll('.chk-row').length;
       const doneInCat = sec.querySelectorAll('.chk-row.checked').length;
-      sec.querySelector('.cat-cnt').textContent = `${doneInCat} / ${totalInCat}`;
+      sec.querySelector('.cat-cnt').textContent = `${doneInCat}/${totalInCat}`;
     });
   });
 
@@ -855,10 +905,23 @@ function bindHomeEvents() {
     toast('ล้างเครื่องหมายเช็กทั้งหมดแล้ว');
   });
 
-  $('#btnSaveLog')?.addEventListener('click', openSaveLogModal);
+  // สวิตช์เปิด-ปิดจุดตัวเลขบนภาพ
+  $('#togglePins')?.addEventListener('change', e => {
+    State.showPins = e.target.checked;
+    const stage = $('#trayStage');
+    if (stage) stage.classList.toggle('pins-hidden', !State.showPins);
+    if (!State.showPins) {
+      State.activePinId = null;
+      const host = $('#pinCardHost');
+      if (host) host.innerHTML = '';
+      $$('.pin.active').forEach(el => el.classList.remove('active'));
+    }
+  });
+
   $$('[data-go-settings]').forEach(b => b.addEventListener('click', () => { State.page = 'settings'; render(); window.scrollTo(0,0); }));
 
   const showPinCard = (pinId) => {
+    if (!State.showPins) return;
     const p = State.pins.find(x => x.id === pinId);
     const host = $('#pinCardHost');
     if (!p || !host) { if (host) host.innerHTML = ''; return; }
@@ -912,53 +975,13 @@ function bindHomeEvents() {
   });
 }
 
-function openSaveLogModal() {
-  const total = State.items.length;
-  const done = State.items.filter(i => State.checked[i.id]).length;
-  const w = document.createElement('div');
-  w.className = 'modal-wrap';
-  w.innerHTML = `
-    <div class="modal">
-      <div class="m-head"><h3>บันทึกผลการตรวจสอบอุปกรณ์ DLC</h3></div>
-      <div class="m-body">
-        <p style="margin-top:0">ตรวจสอบอุปกรณ์ครบ <b>${done} / ${total} รายการ</b></p>
-        <div class="field"><label>ชื่อผู้ตรวจสอบ / เตรียมอุปกรณ์</label><input class="inp" id="logPreparer" placeholder="ระบุชื่อพยาบาลผู้เตรียม"></div>
-        <div class="field"><label>หมายเหตุเพิ่มเติม (ถ้ามี)</label><input class="inp" id="logNote" placeholder="เช่น เตรียมพร้อมเตียง 3"></div>
-      </div>
-      <div class="m-foot">
-        <button class="btn btn-line" id="mCancel">ยกเลิก</button>
-        <button class="btn btn-gold" id="mConfirm">${ico('save')}บันทึก</button>
-      </div>
-    </div>`;
-  $('#modalRoot').appendChild(w);
-  $('#mCancel').onclick = () => w.remove();
-  $('#mConfirm').onclick = async () => {
-    const btn = $('#mConfirm');
-    btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
-    try {
-      await callApi('logChecklist', {
-        preparer: $('#logPreparer').value.trim(),
-        checkedCount: done,
-        totalCount: total,
-        note: $('#logNote').value.trim()
-      });
-      toast('บันทึกประวัติการเตรียมอุปกรณ์เรียบร้อย');
-      w.remove();
-    } catch (err) {
-      toast('บันทึกไม่สำเร็จ: ' + err.message, 'bad');
-      btn.disabled = false; btn.textContent = 'บันทึก';
-    }
-  };
-}
-
 // =========================================================================
-// หน้าตั้งค่า (คลีน ลบปุ่มและข้อความที่ไม่จำเป็นออก)
+// หน้าตั้งค่า
 // =========================================================================
 function renderSettingsView() {
   const selPin = State.pins.find(p => p.id === State.selectedEditPinId) || null;
 
   return `
-  <!-- 1. ภาพการจัดเรียงอุปกรณ์และจุดชี้ตำแหน่ง -->
   <section class="frame set-panel">${corners()}
     <h3>${ico('pin')}ภาพการจัดเรียงอุปกรณ์ทั้งหมด & จุดตำแหน่งชี้อุปกรณ์</h3>
     <p class="hint">อัปโหลดภาพรวม แล้วคลิกบนภาพเพื่อเพิ่มจุดชี้ หรือลากจุดหมายเลขเพื่อย้ายตำแหน่ง</p>
@@ -968,7 +991,7 @@ function renderSettingsView() {
         ${ico('img')}อัปโหลดภาพการจัดเรียงอุปกรณ์
         <input type="file" id="inpTrayFile" accept="image/*" hidden>
       </label>
-      <span id="trayUploadStatus" style="font-size:13.5px;color:var(--green);font-weight:600"></span>
+      <span id="trayUploadStatus" style="font-size:13px;color:var(--green);font-weight:600"></span>
     </div>
 
     <div class="editor-grid">
@@ -988,7 +1011,7 @@ function renderSettingsView() {
 
       <div>
         ${selPin ? `
-          <div class="frame" style="padding:14px 16px;margin-bottom:14px;background:#fffaf0">
+          <div class="frame" style="padding:14px 16px;margin-bottom:12px;background:#fffaf0">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
               <b style="font-family:var(--f-head);color:var(--green)">จุดชี้ที่ #${State.pins.findIndex(x => x.id === selPin.id) + 1}</b>
               <button type="button" class="btn btn-danger btn-sm" id="btnDelPin">${ico('trash')}ลบจุดนี้</button>
@@ -1019,7 +1042,7 @@ function renderSettingsView() {
                   ${ico('img')}อัปโหลดรูป
                   <input type="file" id="inpPinImg" accept="image/*" hidden>
                 </label>
-                ${selPin.img ? `<img src="${esc(selPin.img)}" referrerpolicy="no-referrer" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid var(--gold)">` : ''}
+                ${selPin.img ? `<img src="${esc(selPin.img)}" referrerpolicy="no-referrer" style="width:38px;height:38px;border-radius:8px;object-fit:cover;border:1px solid var(--gold)">` : ''}
               </div>
             </div>
           </div>
@@ -1040,9 +1063,8 @@ function renderSettingsView() {
     </div>
   </section>
 
-  <!-- 2. จัดการรายการอุปกรณ์ -->
   <section class="frame set-panel">${corners()}
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <h3 style="margin:0">${ico('check')}รายการอุปกรณ์ (${State.items.length} รายการ)</h3>
       <button class="btn btn-gold btn-sm" id="btnAddItem">${ico('plus')}เพิ่มรายการอุปกรณ์</button>
     </div>
@@ -1051,12 +1073,12 @@ function renderSettingsView() {
       <table class="dt">
         <thead>
           <tr>
-            <th style="width:54px">รูป</th>
-            <th style="width:65px">หมวด</th>
+            <th style="width:52px">รูป</th>
+            <th style="width:62px">หมวด</th>
             <th>ชื่ออุปกรณ์ / รายละเอียด</th>
-            <th style="width:120px">จำนวน</th>
-            <th style="width:150px">หมายเหตุ</th>
-            <th style="width:110px">จัดการ</th>
+            <th style="width:110px">จำนวน</th>
+            <th style="width:140px">หมายเหตุ</th>
+            <th style="width:104px">จัดการ</th>
           </tr>
         </thead>
         <tbody>
@@ -1066,10 +1088,10 @@ function renderSettingsView() {
               <td>หมวด ${it.catNo}</td>
               <td>
                 <b>${esc(it.name)}</b>
-                ${it.detail ? `<div style="font-size:12.5px;color:var(--muted)">${esc(it.detail)}</div>` : ''}
+                ${it.detail ? `<div style="font-size:12px;color:var(--muted)">${esc(it.detail)}</div>` : ''}
               </td>
               <td><b>${esc(it.qty)}</b></td>
-              <td style="font-size:13px">${esc(it.note)}</td>
+              <td style="font-size:12.5px">${esc(it.note)}</td>
               <td style="white-space:nowrap">
                 <button class="btn btn-line btn-sm" data-edit-item="${esc(it.id)}" title="แก้ไข">${ico('edit')}</button>
                 <button class="btn btn-line btn-sm" data-del-item="${esc(it.id)}" style="color:var(--bad)" title="ลบ">${ico('trash')}</button>
@@ -1250,7 +1272,7 @@ function openItemModal(item) {
         <div class="field">
           <label>รูปตัวอย่างอุปกรณ์</label>
           <div style="display:flex;align-items:center;gap:12px">
-            <div class="item-thumb" id="mPreview">${tempImg ? `<img src="${esc(tempImg)}" referrerpolicy="no-referrer">` : ico('img')}</div>
+            <div class="mini-thumb" id="mPreview" style="width:48px;height:48px">${tempImg ? `<img src="${esc(tempImg)}" referrerpolicy="no-referrer">` : ico('img')}</div>
             <label class="btn btn-ghost btn-sm" style="cursor:pointer">
               ${ico('img')}เลือกรูปภาพ
               <input type="file" id="mFile" accept="image/*" hidden>
