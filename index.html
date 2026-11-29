@@ -153,7 +153,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .prog-track{height:8px;border-radius:999px;background:rgba(15,74,60,.1);overflow:hidden}
 .prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0f4a3c,#2b8c70,#d4a73c);transition:width .3s var(--ease)}
 
-/* Compact Category & Single-Row Checklist */
+/* Compact Category & Single-Row Scrollable Checklist */
 .cat-sec{margin-bottom:12px;padding:12px 14px;--cs:38px}
 .cat-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
 .cat-no{
@@ -165,9 +165,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cat-cnt{font-size:12px;font-weight:700;color:var(--green);background:var(--green-xl);padding:2px 9px;border-radius:999px;white-space:nowrap}
 
 .chk-list{display:grid;gap:5px}
+/* แถวเดียวยาวกระชับ: รูปวงกลม | บล็อกเช็กลิสต์ | จำนวน (กรอบสีทอง) | สไลด์ข้างดูชื่อเต็ม + รายละเอียด */
 .chk-row{
   display:grid;
-  grid-template-columns: 38px 26px 28px minmax(0, 1fr);
+  grid-template-columns: 38px 26px auto minmax(0, 1fr);
   gap:8px;align-items:center;
   padding:5px 10px;border-radius:10px;
   background:#fffdf8;border:1px solid rgba(184,137,59,.28);
@@ -190,14 +191,33 @@ button,input,select,textarea{font:inherit;color:inherit}
 .item-box{display:grid;place-items:center}
 .item-box input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);cursor:pointer;margin:0}
 
-.item-num{
-  font-family:var(--f-deco);font-weight:700;font-size:12.5px;color:var(--gold-d);
-  text-align:center;background:rgba(184,137,59,.12);border-radius:6px;padding:2px 0;
+/* ป้ายจำนวน กรอบสีทอง */
+.item-qty-gold{
+  font-family:var(--f-head);font-weight:700;font-size:12.5px;color:var(--gold-dd);
+  background:linear-gradient(180deg,#fffaf0,#f7e8c2);
+  border:1.5px solid var(--gold);border-radius:8px;
+  padding:2px 8px;white-space:nowrap;text-align:center;
+  min-width:52px;box-shadow:0 1px 3px rgba(184,137,59,.18);
 }
 
+/* พื้นที่สไลด์แนวนอน: ชื่ออุปกรณ์ + รายละเอียด + หมายเหตุ */
+.item-scroll{
+  display:flex;align-items:center;gap:12px;
+  overflow-x:auto;white-space:nowrap;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding:2px 0;
+}
+.item-scroll::-webkit-scrollbar{display:none}
 .item-name{
-  font-family:var(--f-head);font-weight:500;font-size:14.5px;color:var(--ink);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:var(--f-head);font-weight:600;font-size:14.5px;color:var(--ink);flex:none;
+}
+.item-detail{
+  font-size:13.5px;color:var(--ink-2);flex:none;
+  padding-left:10px;border-left:1.5px solid rgba(184,137,59,.35);
+}
+.item-note-pill{
+  font-size:12px;color:var(--muted);background:#fbf6ea;border:1px solid rgba(184,137,59,.28);
+  padding:1px 8px;border-radius:6px;flex:none;
 }
 
 /* Interactive Tray Map */
@@ -207,10 +227,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tray-head h2{margin:3px 0;font-family:var(--f-head);font-size:20px;color:var(--ink)}
 .tray-head p{margin:0;font-size:13.5px;color:var(--ink-2)}
 
-/* ปุ่มสวิตช์เปิด-ปิดจุดตัวเลขแบบมืออาชีพ */
-.tray-bar{
-  display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 12px;
-}
+.tray-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 12px}
 .pin-switch{
   display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;
   background:#fffdf8;border:1px solid var(--line);box-shadow:0 4px 12px -6px rgba(11,58,48,.22);
@@ -218,9 +235,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .pin-switch:hover{border-color:var(--gold);background:#fff9ec}
 .pin-switch input{position:absolute;opacity:0;pointer-events:none}
-.sw-track{
-  width:38px;height:22px;border-radius:999px;background:#cfd6d5;position:relative;transition:background .25s;flex:none;
-}
+.sw-track{width:38px;height:22px;border-radius:999px;background:#cfd6d5;position:relative;transition:background .25s;flex:none}
 .sw-track::after{
   content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;
   background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform .25s var(--ease);
@@ -236,7 +251,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tray-img-wrap img{width:100%;height:auto;display:block;user-select:none}
 .tray-empty{padding:40px 20px;text-align:center;color:var(--muted)}
 
-/* จุดตัวเลขโปร่งใส ไม่บังอุปกรณ์ */
 .pin{
   position:absolute;transform:translate(-50%,-50%);z-index:10;
   width:26px;height:26px;border-radius:50%;
@@ -256,9 +270,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   box-shadow:0 4px 12px rgba(0,0,0,.4), 0 0 0 3px rgba(243,227,184,.55);
   z-index:20;
 }
-.tray-stage.pins-hidden .pin{
-  opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.5);
-}
+.tray-stage.pins-hidden .pin{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.5)}
 
 .pin-card{
   position:absolute;z-index:30;width:min(300px,82vw);
@@ -707,20 +719,19 @@ function render() {
 }
 
 // =========================================================================
-// หน้าหลัก
+// หน้าหลัก: รูป | เช็ก | จำนวน (กรอบสีทอง) | สไลด์ข้างดูชื่อเต็ม + รายละเอียด
 // =========================================================================
 function renderHomeView() {
   const cats = getCategories();
   const total = State.items.length;
   const done = State.items.filter(i => State.checked[i.id]).length;
   const pct = total ? Math.round(done / total * 100) : 0;
-  let runningIndex = 0;
 
   return `
   <section class="hero-t">
     <div class="ht-k"><span>HEMODIALYSIS UNIT</span><i></i><span>DOUBLE LUMEN CATHETER (DLC)</span></div>
     <h1>การเตรียมอุปกรณ์ใส่สาย DLC</h1>
-    <div class="ht-th">แตะรายการเพื่อเช็กถูก · แตะที่รูปวงกลมเพื่อดูรายละเอียดและจำนวน</div>
+    <div class="ht-th">แตะรายการเพื่อเช็กถูก · เลื่อนแถวไปทางซ้ายเพื่ออ่านรายละเอียด · แตะรูปวงกลมเพื่อดูรูปขยาย</div>
   </section>
 
   <div class="toolbar">
@@ -745,18 +756,21 @@ function renderHomeView() {
       </div>
       <div class="chk-list">
         ${cat.items.map(item => {
-          runningIndex++;
           const isChk = !!State.checked[item.id];
           return `
           <div class="chk-row ${isChk ? 'checked' : ''}" data-item-id="${esc(item.id)}">
-            <div class="item-thumb" data-open-detail="${esc(item.id)}" title="แตะเพื่อดูรายละเอียด">
+            <div class="item-thumb" data-open-detail="${esc(item.id)}" title="แตะเพื่อดูรูปขยายและรายละเอียด">
               ${item.img ? `<img src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer">` : ico('img')}
             </div>
             <div class="item-box">
               <input type="checkbox" ${isChk ? 'checked' : ''} aria-label="เช็ก ${esc(item.name)}">
             </div>
-            <div class="item-num">${runningIndex}</div>
-            <div class="item-name">${esc(item.name)}</div>
+            <div class="item-qty-gold">${esc(item.qty || '-')}</div>
+            <div class="item-scroll">
+              <span class="item-name">${esc(item.name)}</span>
+              ${item.detail ? `<span class="item-detail">${esc(item.detail)}</span>` : ''}
+              ${item.note ? `<span class="item-note-pill">${esc(item.note)}</span>` : ''}
+            </div>
           </div>`;
         }).join('')}
       </div>
@@ -905,7 +919,6 @@ function bindHomeEvents() {
     toast('ล้างเครื่องหมายเช็กทั้งหมดแล้ว');
   });
 
-  // สวิตช์เปิด-ปิดจุดตัวเลขบนภาพ
   $('#togglePins')?.addEventListener('change', e => {
     State.showPins = e.target.checked;
     const stage = $('#trayStage');
