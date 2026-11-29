@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4a3c">
+<title>DLC Insertion Checklist · ระบบเตรียมอุปกรณ์ใส่สาย DLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#f3ecdf; --bg1:#f7f1e5; --bg2:#fffdf8; --bg3:#fbf6ea; --bg4:#efe4cc;
+  --green:#0f4a3c; --green-2:#17604d; --green-d:#0b3a30; --green-xl:#e6efe9;
+  --gold:#b8893b; --gold-l:#9a7229; --gold-xl:#f3e3b8; --gold-d:#8a6420; --gold-dd:#6e4f17;
+  --cream:#fffdf8; --cream-2:#f6ecd6; --cream-3:#e8d5a8;
+  --ink:#0c2b33; --ink-2:#3c555d; --muted:#6f7f82; --muted-2:#95a1a2;
+  --line:rgba(184,137,59,.48); --line-2:rgba(184,137,59,.24);
+  --ok:#1f7a55; --bad:#b23a3a; --warn:#a8650f;
+  --side:276px; --top:66px;
+  --f-th:'Sarabun','Leelawadee UI',Tahoma,sans-serif;
+  --f-head:'Prompt','Sarabun',sans-serif;
+  --f-deco:'Merriweather','Georgia',serif;
+  --orn:url(#gGoldDark); --orn-hole:#fffdf8;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--f-th);color:var(--ink);font-size:15.5px;line-height:1.6;min-height:100vh;
+  background:
+    radial-gradient(900px 520px at 70% -10%,rgba(232,201,122,.28),transparent 65%),
+    radial-gradient(700px 500px at -5% 105%,rgba(15,74,60,.07),transparent 60%),
+    linear-gradient(180deg,#faf5ec 0%,#f5eee0 100%);
+  background-attachment:fixed;
+}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:rgba(184,137,59,.3)}
+
+.ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+.ico .fill{fill:currentColor;stroke:none}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Frame & Ornaments */
+.frame{
+  position:relative;border:1px solid rgba(184,137,59,.45);border-radius:16px;
+  background:linear-gradient(180deg,#fffdf8,#fbf6ea);
+  box-shadow:inset 0 0 0 4px rgba(255,253,248,.9),inset 0 0 0 5px rgba(184,137,59,.16),0 14px 30px -22px rgba(80,60,20,.45);
+}
+.frame>.corner{position:absolute;width:var(--cs,60px);height:var(--cs,60px);pointer-events:none;z-index:2;opacity:.85}
+.corner.tl{left:-6px;top:-6px}
+.corner.tr{right:-6px;top:-6px;transform:scaleX(-1)}
+.corner.bl{left:-6px;bottom:-6px;transform:scaleY(-1)}
+.corner.br{right:-6px;bottom:-6px;transform:scale(-1,-1)}
+
+.divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px auto 0;max-width:520px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.divider svg{width:min(240px,60vw);height:auto;flex:none}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--side);z-index:60;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#125443 0%,#0f4a3c 45%,#0b3a30 100%);
+  border-right:1px solid rgba(232,201,122,.45);
+  box-shadow:8px 0 30px -18px rgba(11,58,48,.7);
+  transition:transform .4s var(--ease);
+}
+.side-scroll{flex:1;overflow-y:auto;padding-bottom:16px}
+.brand{margin:16px 16px 10px;padding:18px 12px 14px;text-align:center;--cs:48px}
+.brand .emblem{width:76px;height:76px;display:block;margin:0 auto 6px}
+.brand .b-kicker{font-family:var(--f-deco);font-size:11.5px;letter-spacing:.26em;color:var(--gold-d);font-weight:700}
+.brand .b-title{font-family:var(--f-head);font-weight:700;font-size:18px;margin:2px 0 0;color:var(--ink);line-height:1.35}
+.brand .b-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.nav-label{font-family:var(--f-deco);font-size:10px;letter-spacing:.26em;color:#e2c27a;margin:16px 24px 6px}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;margin:4px 12px;border-radius:12px;
+  color:#eee6d0;text-decoration:none;position:relative;cursor:pointer;border:0;background:none;
+  width:calc(100% - 24px);text-align:left;transition:background .25s,color .25s;
+}
+.nav-item:hover{background:rgba(243,227,184,.1);color:#fff}
+.nav-ico{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(243,227,184,.35);background:rgba(255,255,255,.07);color:#f3e3b8;flex:none;
+}
+.nav-item .lbl{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.nav-item .lbl b{font-family:var(--f-head);font-weight:500;font-size:15px}
+.nav-item .lbl small{font-family:var(--f-deco);font-size:9px;letter-spacing:.14em;color:rgba(243,227,184,.65);text-transform:uppercase}
+.nav-item.active{background:linear-gradient(90deg,rgba(243,227,184,.24),rgba(243,227,184,.05));color:#fff}
+.nav-item.active::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:linear-gradient(#fff3c6,#d9b765)}
+.nav-item.active .nav-ico{border-color:#e2c27a;background:rgba(226,194,122,.22)}
+.nav-sub{margin:2px 12px 6px 62px;display:flex;flex-direction:column;gap:2px}
+.nav-sub a{font-size:13px;color:rgba(243,235,214,.76);text-decoration:none;padding:4px 8px;border-radius:8px;display:flex;gap:6px;align-items:baseline}
+.nav-sub a b{color:#e2c27a;font-family:var(--f-head);font-size:12px}
+.nav-sub a:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+.side-foot{padding:12px 14px 16px;border-top:1px solid rgba(243,227,184,.2)}
+.emr-badge{
+  display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:11px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(243,227,184,.3);color:#f6eed8;margin-bottom:8px;
+}
+.emr-badge small{font-size:11.5px;color:rgba(243,227,184,.75);display:block}
+.emr-badge b{font-family:var(--f-deco);font-size:18px;color:#fff3c6;letter-spacing:.08em}
+.conn{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(243,235,214,.82);padding:0 4px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted-2);flex:none}
+.dot.ok{background:#5fd3a2;box-shadow:0 0 0 3px rgba(95,211,162,.22)}
+.dot.bad{background:#ff8585;box-shadow:0 0 0 3px rgba(255,133,133,.22)}
+.dot.busy{background:#f5c04a;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.35}}
+
+/* Topbar & Main */
+.topbar{
+  position:sticky;top:0;z-index:50;height:var(--top);margin-left:var(--side);display:flex;align-items:center;gap:12px;padding:0 22px;
+  background:rgba(250,245,236,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2);
+}
+.topbar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(184,137,59,.6),transparent)}
+.tb-title{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1}
+.tb-title small{font-family:var(--f-deco);font-size:10px;letter-spacing:.2em;color:var(--gold-d);font-weight:700}
+.tb-title b{font-family:var(--f-head);font-size:17.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-pill{
+  display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#f3e3b8);color:var(--gold-dd);font-weight:700;font-size:13.5px;
+}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);
+  background:var(--cream);color:var(--green);cursor:pointer;transition:all .2s;flex:none;
+}
+.icon-btn:hover{background:#fff3d6;border-color:var(--gold);transform:translateY(-1px)}
+#menuBtn{display:none}
+.main{margin-left:var(--side);position:relative;z-index:1;padding:24px clamp(14px,3vw,32px) 90px;max-width:calc(1260px + var(--side))}
+.scrim{position:fixed;inset:0;background:rgba(12,43,51,.38);backdrop-filter:blur(2px);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
+
+@media (max-width:1023px){
+  .sidebar{transform:translateX(-105%)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  .topbar,.main{margin-left:0}
+  #menuBtn{display:grid}
+}
+
+/* Hero & Protocol Banner */
+.hero-t{position:relative;padding:16px 4px 18px;margin:0 0 18px;border-top:2px solid rgba(184,137,59,.55)}
+.hero-t::before{content:'';position:absolute;left:0;right:0;top:4px;height:1px;background:rgba(184,137,59,.35)}
+.ht-k{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-deco);font-weight:700;font-size:12px;letter-spacing:.15em;color:var(--gold-d)}
+.ht-k i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.hero-t h1{margin:6px 0 4px;font-family:var(--f-head);font-weight:700;font-size:clamp(24px,3.6vw,38px);line-height:1.2;color:var(--ink)}
+.ht-th{font-size:15.5px;color:var(--ink-2)}
+.ht-rule{display:block;width:72px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),#e2c27a);margin-top:12px}
+
+/* Patient Prep & Billing Callout */
+.protocol-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:22px}
+@media (max-width:860px){.protocol-grid{grid-template-columns:1fr}}
+.prep-box{padding:18px 20px;--cs:46px}
+.prep-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.prep-badge{
+  font-family:var(--f-deco);font-size:11px;letter-spacing:.16em;color:#f3e3b8;
+  padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#17604d,#0f4a3c);font-weight:700;
+}
+.prep-head h3{margin:0;font-family:var(--f-head);font-size:18px;color:var(--ink)}
+.prep-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:600px){.prep-steps{grid-template-columns:1fr}}
+.p-step{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;
+  background:#fffaf0;border:1px solid rgba(184,137,59,.35);cursor:pointer;transition:all .2s;
+}
+.p-step:hover{border-color:var(--gold);background:#fff4db}
+.p-step.done{background:#eef7f2;border-color:rgba(31,122,85,.45)}
+.p-step input{width:19px;height:19px;accent-color:var(--green);margin-top:2px;flex:none;cursor:pointer}
+.p-step b{display:block;font-size:14.5px;color:var(--ink);line-height:1.35}
+.p-step small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+.emr-box{
+  padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;--cs:46px;
+  background:linear-gradient(165deg,#17604d 0%,#0f4a3c 70%,#0b3a30 100%);color:#fbf3df;border-color:#0b3a30;
+}
+.emr-box .emr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.emr-box .emr-tag{font-family:var(--f-deco);font-size:11px;letter-spacing:.18em;color:#e2c27a}
+.emr-box .emr-code{font-family:var(--f-deco);font-weight:900;font-size:32px;color:#fff3c6;line-height:1.1;margin:4px 0}
+.emr-box p{margin:4px 0 10px;font-size:14px;color:#e8dfc8;line-height:1.5}
+.emr-chk{
+  display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:10px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(243,227,184,.35);cursor:pointer;font-size:13.5px;font-weight:600;
+}
+.emr-chk input{width:18px;height:18px;accent-color:#e2c27a}
+
+/* Toolbar & Progress */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.prog-bar-wrap{flex:1;min-width:220px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.prog-meta{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.prog-track{height:10px;border-radius:999px;background:rgba(15,74,60,.1);overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0f4a3c,#2b8c70,#d4a73c);transition:width .35s var(--ease)}
+
+/* Category & Checklist Row */
+.cat-sec{margin-bottom:24px;padding:20px clamp(14px,2.2vw,24px);--cs:54px}
+.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.cat-no{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-family:var(--f-deco);font-weight:700;font-size:16px;color:#f6e7bf;
+  background:linear-gradient(180deg,#17604d,#0f4a3c);box-shadow:0 4px 10px -4px rgba(11,58,48,.6);
+}
+.cat-head h3{margin:0;font-family:var(--f-head);font-size:18.5px;font-weight:700;color:var(--ink);flex:1}
+.cat-cnt{font-size:13px;font-weight:600;color:var(--green);background:var(--green-xl);padding:3px 11px;border-radius:999px}
+
+.chk-list{display:grid;gap:10px}
+/* ลำดับตามคำสั่ง: รูปวงกลม -> กล่องเช็กลิสต์ -> หมายเลข -> ชื่ออุปกรณ์ -> จำนวน -> หมายเหตุ */
+.chk-row{
+  display:grid;
+  grid-template-columns: 56px 32px 34px minmax(180px, 1.4fr) auto minmax(140px, 1fr);
+  gap:12px;align-items:center;
+  padding:10px 14px;border-radius:14px;
+  background:#fffdf8;border:1px solid rgba(184,137,59,.32);
+  transition:all .2s;cursor:pointer;
+}
+.chk-row:hover{border-color:var(--gold);background:#fff9ec;transform:translateY(-1px)}
+.chk-row.checked{background:#f1f8f4;border-color:rgba(31,122,85,.45)}
+.chk-row.checked .item-name{text-decoration:line-through;color:var(--muted)}
+
+/* 1. รูปวงกลม */
+.item-thumb{
+  width:54px;height:54px;border-radius:50%;overflow:hidden;
+  border:2px solid #d9bd7c;background:radial-gradient(circle at 35% 30%,#fffaf0,#f1e2bd);
+  display:grid;place-items:center;color:var(--gold-d);flex:none;
+  box-shadow:0 3px 8px rgba(80,60,20,.12);position:relative;
+}
+.item-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.item-thumb .ico{width:24px;height:24px}
+
+/* 2. กล่องเช็กลิสต์ */
+.item-box{display:grid;place-items:center}
+.item-box input[type=checkbox]{
+  width:22px;height:22px;accent-color:var(--green);cursor:pointer;border-radius:6px;margin:0;
+}
+
+/* 3. หมายเลข */
+.item-num{
+  font-family:var(--f-deco);font-weight:700;font-size:14.5px;color:var(--gold-d);
+  text-align:center;background:rgba(184,137,59,.12);border-radius:8px;padding:4px 0;
+}
+
+/* 4. ชื่ออุปกรณ์ */
+.item-main{min-width:0}
+.item-name{font-family:var(--f-head);font-weight:600;font-size:15.5px;color:var(--ink);line-height:1.4}
+.item-sub{font-size:13px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+
+/* 5. จำนวน */
+.item-qty{
+  font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--green);
+  background:var(--green-xl);border:1px solid rgba(15,74,60,.2);
+  padding:5px 12px;border-radius:999px;white-space:nowrap;text-align:center;
+}
+
+/* 6. หมายเหตุ */
+.item-note{font-size:13px;color:var(--muted);line-height:1.4;text-align:right}
+.item-note span{display:inline-block;background:#fbf6ea;border:1px solid rgba(184,137,59,.28);padding:3px 10px;border-radius:8px}
+
+@media (max-width:860px){
+  .chk-row{
+    grid-template-columns: 50px 28px 32px 1fr auto;
+    gap:10px;padding:10px 12px;
+  }
+  .item-note{grid-column:4 / -1;text-align:left;margin-top:-2px}
+}
+@media (max-width:480px){
+  .chk-row{grid-template-columns: 46px 26px 28px 1fr;gap:8px}
+  .item-qty{grid-column:4 / -1;justify-self:start}
+  .item-note{grid-column:4 / -1}
+}
+
+/* Interactive Tray Map (ภาพจัดเรียงอุปกรณ์ท้ายหน้าหลัก) */
+.tray-sec{padding:24px clamp(14px,2.5vw,28px);margin-top:28px;--cs:64px}
+.tray-head{text-align:center;margin-bottom:18px}
+.tray-head .kicker{font-family:var(--f-deco);font-size:11.5px;letter-spacing:.22em;color:var(--gold-d);font-weight:700}
+.tray-head h2{margin:4px 0;font-family:var(--f-head);font-size:22px;color:var(--ink)}
+.tray-head p{margin:0;font-size:14px;color:var(--ink-2)}
+
+.tray-stage{
+  position:relative;max-width:920px;margin:16px auto 0;border-radius:16px;overflow:visible;
+  border:2px solid var(--gold);background:#fffdf8;box-shadow:0 18px 36px -18px rgba(11,58,48,.35);
+}
+.tray-img-wrap{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#f4ede0;min-height:280px;display:grid;place-items:center}
+.tray-img-wrap img{width:100%;height:auto;display:block;user-select:none}
+.tray-empty{padding:48px 20px;text-align:center;color:var(--muted)}
+
+/* Hotspot Pin */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);z-index:10;
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(180deg,#1b6a55,#0f4a3c);color:#fff3c6;
+  border:2.5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 3px rgba(184,137,59,.6);
+  font-family:var(--f-deco);font-weight:700;font-size:13px;
+  display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s;
+}
+.pin::after{
+  content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(184,137,59,.75);
+  animation:pulsePin 2s ease-out infinite;pointer-events:none;
+}
+@keyframes pulsePin{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.pin:hover,.pin.active{transform:translate(-50%,-50%) scale(1.18);background:linear-gradient(180deg,#d4a73c,#9a7023);color:#fff;z-index:20}
+
+/* Tooltip / Pointer Card */
+.pin-card{
+  position:absolute;z-index:30;width:min(300px,82vw);
+  background:#fffdf8;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;
+  box-shadow:0 18px 36px -12px rgba(12,43,51,.45);color:var(--ink);
+  pointer-events:auto;animation:popIn .2s var(--ease) both;
+}
+@keyframes popIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.pin-arrow{
+  display:flex;align-items:center;gap:6px;font-family:var(--f-deco);font-size:11px;
+  color:var(--gold-d);font-weight:700;margin-bottom:6px;
+}
+.pin-arrow svg{width:18px;height:18px;color:var(--green)}
+.pin-card-body{display:flex;gap:10px;align-items:flex-start}
+.pin-card-img{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none;background:#f6ecd6}
+.pin-card h4{margin:0 0 3px;font-family:var(--f-head);font-size:15px;color:var(--ink);line-height:1.35}
+.pin-card .p-qty{display:inline-block;font-size:12px;font-weight:700;color:var(--green);background:var(--green-xl);padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.pin-card p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.45}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;
+  border-radius:12px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:14.5px;
+  line-height:1.2;transition:all .2s;text-decoration:none;white-space:nowrap;
+}
+.btn .ico{width:18px;height:18px}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-gold{color:#f8ecc8;background:linear-gradient(180deg,#1b6a55 0%,#0f4a3c 100%);border-color:#0b3a30;box-shadow:0 8px 18px -10px rgba(11,58,48,.7)}
+.btn-gold:hover{box-shadow:0 10px 22px -8px rgba(11,58,48,.85);filter:brightness(1.05)}
+.btn-ghost{color:var(--green);border-color:var(--line);background:var(--cream)}
+.btn-ghost:hover{background:#fff3d6;border-color:var(--gold)}
+.btn-line{color:var(--ink);border-color:#d9c08a;background:#fffdf8}
+.btn-line:hover{background:#fff3d6}
+.btn-danger{color:#fff;background:linear-gradient(180deg,#c94a4a,#9b2c2c);border-color:#7a2020}
+.btn-sm{padding:7px 13px;font-size:13.5px;border-radius:10px}
+
+/* Settings View */
+.set-panel{padding:22px clamp(14px,2.4vw,26px);margin-bottom:22px;--cs:54px}
+.set-panel h3{margin:0 0 4px;font-family:var(--f-head);font-size:19px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.set-panel h3 .ico{color:var(--gold-d)}
+.set-panel .hint{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:13.5px;color:var(--ink-2);font-weight:600}
+.inp{width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(184,137,59,.42);background:#fffdf8;color:var(--ink);outline:0}
+.inp:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,74,60,.14)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.row2{grid-template-columns:1fr}}
+
+/* Pin Editor Canvas */
+.editor-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+@media (max-width:960px){.editor-grid{grid-template-columns:1fr}}
+.edit-canvas{
+  position:relative;border-radius:14px;overflow:hidden;border:2px dashed var(--gold);
+  background:#f4ede0;min-height:280px;cursor:crosshair;user-select:none;
+}
+.edit-canvas img{width:100%;height:auto;display:block;pointer-events:none}
+.edit-pin{
+  position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;
+  background:#0f4a3c;color:#fff3c6;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);
+  font-family:var(--f-deco);font-weight:700;font-size:12.5px;display:grid;place-items:center;
+  cursor:grab;z-index:5;
+}
+.edit-pin.sel{background:#c98a1e;transform:translate(-50%,-50%) scale(1.2);z-index:10;box-shadow:0 0 0 4px rgba(201,138,30,.35)}
+.pin-list{display:grid;gap:8px;max-height:460px;overflow-y:auto;padding-right:4px}
+.pin-item-card{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:11px;border:1px solid var(--line-2);background:#fffdf8;cursor:pointer;
+}
+.pin-item-card.sel{border-color:var(--gold);background:#fff7e3}
+
+/* Table in Settings */
+.tbl-wrap{overflow:auto;border-radius:12px;border:1px solid rgba(184,137,59,.35);background:#fffdf8}
+table.dt{width:100%;border-collapse:collapse;font-size:14px}
+table.dt th{background:var(--green);color:#f3e3b8;text-align:left;padding:10px 12px;font-family:var(--f-head);font-weight:500;white-space:nowrap}
+table.dt td{padding:9px 12px;border-bottom:1px solid rgba(184,137,59,.18);vertical-align:middle}
+table.dt tr:hover td{background:#fbf4e2}
+.mini-thumb{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);background:#f6ecd6;display:grid;place-items:center;overflow:hidden}
+.mini-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Modal & Toast */
+.modal-wrap{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(12,43,51,.55);backdrop-filter:blur(4px);animation:fadeIn .2s both;
+}
+@keyframes fadeIn{from{opacity:0}}
+.modal{
+  position:relative;width:min(620px,100%);max-height:90vh;display:flex;flex-direction:column;
+  border-radius:16px;background:linear-gradient(180deg,#fffdf8,#f8efd8);color:var(--ink);
+  border:1.5px solid var(--gold);box-shadow:0 30px 60px -15px rgba(0,0,0,.55);
+}
+.m-head{padding:20px 24px 8px;text-align:center}
+.m-head h3{margin:2px 0 0;font-family:var(--f-head);font-size:20px}
+.m-body{padding:10px 24px;overflow-y:auto;flex:1}
+.m-foot{padding:12px 24px 18px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #ead9ab}
+
+#toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,440px);pointer-events:none}
+.toast{
+  display:flex;gap:10px;align-items:center;padding:11px 18px;border-radius:14px;
+  background:linear-gradient(180deg,#17604d,#0f4a3c);border:1px solid #0b3a30;color:#fbf3df;
+  box-shadow:0 16px 32px -14px rgba(11,58,48,.7);font-size:14px;pointer-events:auto;
+}
+.toast.bad{background:linear-gradient(180deg,#9b3030,#7a2323);border-color:#7a2323}
+
+/* Print Mode */
+@media print{
+  .sidebar,.topbar,.no-print,#toasts,.tray-sec{display:none!important}
+  .main{margin:0;padding:0;max-width:none}
+  body{background:#fff}
+  .frame{box-shadow:none;border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGoldDark" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9ae4e"/><stop offset=".45" stop-color="#9a7023"/><stop offset="1" stop-color="#c69737"/>
+    </linearGradient>
+    <symbol id="orn-corner" viewBox="0 0 140 140">
+      <g stroke="url(#gGoldDark)" stroke-width="2.2" fill="none" stroke-linecap="round">
+        <path d="M14 10H96C103 10 106 16 106 21C106 27 101 30 97 30C92 30 90 26 91 22C92 19 96 18 98 21"/>
+        <path d="M10 14V96C10 103 16 106 21 106C27 106 30 101 30 97C30 92 26 90 22 91C19 92 18 96 21 98"/>
+        <path d="M10 10L24 24"/>
+      </g>
+      <rect x="5" y="5" width="10" height="10" transform="rotate(45 10 10)" fill="url(#gGoldDark)"/>
+    </symbol>
+    <symbol id="orn-divider" viewBox="0 0 240 44">
+      <g stroke="url(#gGoldDark)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M12 22H95M145 22H228"/>
+      </g>
+      <rect x="114" y="16" width="12" height="12" transform="rotate(45 120 22)" fill="url(#gGoldDark)"/>
+    </symbol>
+    <symbol id="emblem" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#d9ae4e" stroke-width="1.5" stroke-dasharray="2 4"/>
+      <circle cx="50" cy="50" r="41" fill="none" stroke="#9a7023" stroke-width="1.5"/>
+      <path d="M50 18 73 27v17C73 59 63 70 50 75 37 70 27 59 27 44V27z" fill="#0f4a3c" stroke="#d9ae4e" stroke-width="1.5"/>
+      <path d="M50 32c-7 9-11 14-11 20a11 11 0 0 0 22 0c0-6-4-11-11-20z" fill="#f3e3b8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-scroll">
+    <div class="brand frame">
+      <svg class="emblem" viewBox="0 0 100 100"><use href="#emblem"/></svg>
+      <div class="b-kicker">HEMODIALYSIS UNIT</div>
+      <div class="b-title">เตรียมอุปกรณ์ใส่สาย DLC</div>
+      <div class="b-sub">หน่วยไตเทียม · Checklist & Tray Map</div>
+    </div>
+
+    <div class="nav-label">MENU · เมนูระบบ</div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="home">
+        <span class="nav-ico" data-icon="check"></span>
+        <span class="lbl"><b>เช็กลิสต์เตรียมอุปกรณ์</b><small>DLC CHECKLIST & TRAY</small></span>
+      </button>
+      <div class="nav-sub" id="catNav"></div>
+      <button class="nav-item" data-page="settings">
+        <span class="nav-ico" data-icon="gear"></span>
+        <span class="lbl"><b>ตั้งค่าและอัปโหลดรูป</b><small>SETTINGS & PIN EDITOR</small></span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="side-foot">
+    <div class="emr-badge">
+      <div><small>รหัสคีย์ค่าบริการ EMR</small><b>71420</b></div>
+      <span data-icon="doc" style="color:#e2c27a"></span>
+    </div>
+    <div class="conn"><span class="dot" id="connDot"></span><span id="connText">กำลังเชื่อมต่อ...</span></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="เปิดเมนู"></button>
+  <div class="tb-title">
+    <small id="tbKicker">HEMODIALYSIS PROCEDURE CHECKLIST</small>
+    <b id="tbTitle">รายการเตรียมอุปกรณ์ใส่สายสวนหลอดเลือดดำชั่วคราว (DLC)</b>
+  </div>
+  <div class="prog-pill" id="topProg">0 / 0 รายการ</div>
+  <button class="icon-btn" id="syncBtn" title="ซิงก์ข้อมูลล่าสุดจาก Google Sheet"></button>
+</header>
+
+<main class="main" id="view"></main>
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+
+// =========================================================================
+// การตั้งค่าการเชื่อมต่อของอ้อม (Google Apps Script / Sheet / Drive)
+// =========================================================================
+const API_URL = 'https://script.google.com/macros/s/AKfycbxuBUPsPLEuFjk4vNjo6g2NNE4yP8QkLx9oCdZnBecnHLRgGKFtfyPz_YiRE-UXmwQk/exec';
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1B57kLbUOoBpx3PQJmS7dAyYAso694I94RZSDK-beqVw/edit?usp=sharing';
+const DRIVE_URL = 'https://drive.google.com/drive/folders/1sVB6p1PuS3ua0rZ91QBhXFlePa9aS5Cq';
+const LS_KEY = 'dlc_checklist_cache_v1';
+
+const ICONS = {
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.3"/>',
+  doc: '<path d="M14 3H7.2A2.2 2.2 0 0 0 5 5.2v13.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 3v5h5"/><path d="M8.6 12.6h6.8M8.6 16.4h4.6"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  sync: '<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3.5v3.8h-3.8M5.5 20.5v-3.8h3.8"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  edit: '<path d="M4 20h4L19.2 8.8a2.8 2.8 0 0 0-4-4L4 16z"/>',
+  trash: '<path d="M4 6.5h16M9.5 6.5V4.5h5v2M6 6.5l1 13a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4l1-13"/>',
+  img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+  pin: '<path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  save: '<path d="M5 3.5h11l3.5 3.5v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M8 3.5v5h7v-5M8 20.5v-6h8v6"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  print: '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
+  alert: '<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.2"/>'
+};
+const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.img}</svg>`;
+const corners = () => ['tl','tr','bl','br'].map(c => `<svg class="corner ${c}" viewBox="0 0 140 140"><use href="#orn-corner"/></svg>`).join('');
+const divider = () => `<div class="divider"><svg viewBox="0 0 240 44"><use href="#orn-divider"/></svg></div>`;
+
+// =========================================================================
+// ข้อมูลรายการอุปกรณ์ครบทั้ง 6 หมวดหมู่ (23 รายการ) ตามไฟล์ PDF
+// =========================================================================
+const DEFAULT_ITEMS = [
+  // หมวด 1
+  { id:'i1', catNo:1, catName:'ชุดสายสวนหลอดเลือดดำชั่วคราว (เลือกขนาดตามตำแหน่งที่แพทย์ต้องการใส่ จำนวน 1 ชุด)', name:'สาย ABLE 12 Fr ยาว 16 ซม.', detail:'สำหรับใส่บริเวณคอ (Internal Jugular / Subclavian Vein)', qty:'1 ชุด', note:'เบิกจากห้องยา', img:'' },
+  { id:'i2', catNo:1, catName:'ชุดสายสวนหลอดเลือดดำชั่วคราว (เลือกขนาดตามตำแหน่งที่แพทย์ต้องการใส่ จำนวน 1 ชุด)', name:'สาย ABLE 12 Fr ยาว 25 ซม.', detail:'สำหรับใส่บริเวณขาหนีบ (Femoral Vein)', qty:'1 ชุด', note:'เบิกจากห้องยา', img:'' },
+  { id:'i3', catNo:1, catName:'ชุดสายสวนหลอดเลือดดำชั่วคราว (เลือกขนาดตามตำแหน่งที่แพทย์ต้องการใส่ จำนวน 1 ชุด)', name:'ใบมีดชายธง (บรรจุมาพร้อมในชุด)', detail:'อุปกรณ์เปิดผิวหนังสำหรับสอดสายสวน', qty:'1 อัน', note:'อยู่ใน Set ABLE', img:'' },
+  { id:'i4', catNo:1, catName:'ชุดสายสวนหลอดเลือดดำชั่วคราว (เลือกขนาดตามตำแหน่งที่แพทย์ต้องการใส่ จำนวน 1 ชุด)', name:'ไหมเย็บแผลไนลอนเบอร์ 2-0 (บรรจุมาพร้อมในชุด)', detail:'สำหรับเย็บตรึงสายสวนกับผิวหนัง', qty:'1 เส้น', note:'อยู่ใน Set ABLE', img:'' },
+
+  // หมวด 2
+  { id:'i5', catNo:2, catName:'ชุดเครื่องมือและวัสดุผ้าปราศจากเชื้อ', name:'SET DLC หรือ SET CUTDOWN / Set Venisection (ผู้ใหญ่)', detail:'ภายในมีเครื่องมือผ่าตัด ถ้วย/แก้วยา ชามรูปไต ผ้าเจาะกลาง ก๊อซ สำลี และ Syringe 20 ml 1 อัน', qty:'1 ชุด', note:'หน่วยจ่ายกลาง / สต๊อกปราศจากเชื้อ', img:'' },
+  { id:'i6', catNo:2, catName:'ชุดเครื่องมือและวัสดุผ้าปราศจากเชื้อ', name:'ผ้าสี่เหลี่ยมสเตอร์ไรด์ (สำหรับคลุม Set)', detail:'ใช้ปูคลุมโต๊ะเตรียมอุปกรณ์ปราศจากเชื้อ', qty:'1 ผืน', note:'หน่วยจ่ายกลาง / สต๊อกปราศจากเชื้อ', img:'' },
+  { id:'i7', catNo:2, catName:'ชุดเครื่องมือและวัสดุผ้าปราศจากเชื้อ', name:'ผ้าก๊อซปราศจากเชื้อ', detail:'เตรียมเพิ่มจากใน Set กรณีไม่เพียงพอ', qty:'1 ห่อ', note:'หน่วยจ่ายกลาง / สต๊อกปราศจากเชื้อ', img:'' },
+  { id:'i8', catNo:2, catName:'ชุดเครื่องมือและวัสดุผ้าปราศจากเชื้อ', name:'ฟิกซูโม่ ยาว 15 cm', detail:'สำหรับปิดทับแผลหลังทำหัตถการเสร็จ', qty:'2 แผ่น', note:'สต๊อกเวชภัณฑ์หน่วยงาน', img:'' },
+
+  // หมวด 3
+  { id:'i9', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'Syringe 10 ml (ปราศจากเชื้อ)', detail:'สำหรับดูดน้ำเกลือและไล่สายสวน', qty:'3 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
+  { id:'i10', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'Syringe 5 ml (ปราศจากเชื้อ)', detail:'ใช้สำหรับดูดและฉีดยาชาเฉพาะที่ (Lidocaine) จำนวน 6 ml', qty:'1 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
+  { id:'i11', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'Syringe 3 ml (ปราศจากเชื้อ)', detail:'ใช้ดูดและผสม Heparin กับ NSS หล่อสายทั้ง 2 ข้าง 1 ml : 1 ml (Hep:NSS) ข้างละ 2 ml', qty:'2 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
+  { id:'i12', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'เข็มฉีดยาเบอร์ 18', detail:'สำหรับดูดยาและน้ำยา', qty:'2 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
+  { id:'i13', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'เข็มฉีดยาเบอร์ 16', detail:'สำหรับเจาะดูดสารน้ำ/เปิดขวด', qty:'1 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
+  { id:'i14', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'เข็มฉีดยาเบอร์ 24', detail:'สำหรับฉีดยาชาและแทงหาหลอดเลือด', qty:'1 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
+  { id:'i15', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'ถุงพลาสติกปราศจากเชื้อสำหรับสวมหัวตรวจอัลตร้าซาวน์', detail:'ป้องกันการปนเปื้อนขณะใช้อัลตร้าซาวน์นำวิถี', qty:'1 ถุง', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
+
+  // หมวด 4
+  { id:'i16', catNo:4, catName:'ยาและน้ำยาที่ใช้', name:'Lidocaine 1-2% (ขวดขนาด 20 ml)', detail:'ใช้ปริมาณ 6 ml สำหรับฉีดยาชาเฉพาะที่', qty:'1 ขวด (ใช้ 6 ml)', note:'ห้องยา / สต๊อกยาหน่วยงาน', img:'' },
+  { id:'i17', catNo:4, catName:'ยาและน้ำยาที่ใช้', name:'Heparin 5,000 i.u./ml (ขวดขนาด 5 ml)', detail:'ใช้ปริมาณ 4 ml ผสมหล่อสายหลังทำหัตถการ', qty:'1 ขวด (ใช้ 4 ml)', note:'ห้องยา / สต๊อกยาหน่วยงาน', img:'' },
+  { id:'i18', catNo:4, catName:'ยาและน้ำยาที่ใช้', name:'Normal Saline (0.9% NSS) ขนาด 100 ml', detail:'สำหรับหล่อสายและไล่เลือดในสาย', qty:'1 ขวด', note:'ห้องยา / สต๊อกยาหน่วยงาน', img:'' },
+  { id:'i19', catNo:4, catName:'ยาและน้ำยาที่ใช้', name:'น้ำยาฆ่าเชื้อ 2% Chlorhexidine in 70% Alcohol (ขวดละ 15 ml)', detail:'ทำความสะอาดผิวหนังก่อน-หลังใส่สาย', qty:'4 ขวด', note:'ห้องยา / สต๊อกยาหน่วยงาน', img:'' },
+
+  // หมวด 5
+  { id:'i20', catNo:5, catName:'อุปกรณ์ป้องกันส่วนบุคคล (PPE)', name:'ชุด PPE สำหรับแพทย์', detail:'เสื้อกาวน์ปราศจากเชื้อ (Sterile gown) 1 ตัว, หมวกคลุมผม 1 ใบ, หน้ากากอนามัย (Mask) 1 ชิ้น (จัดชุดพร้อมถุงมือสเตอร์ไรด์)', qty:'1 ชุด', note:'หน่วยจ่ายกลาง / สต๊อกหน่วยงาน', img:'' },
+  { id:'i21', catNo:5, catName:'อุปกรณ์ป้องกันส่วนบุคคล (PPE)', name:'ถุงมือปราศจากเชื้อ (Sterile gloves) สำหรับพยาบาล', detail:'เตรียมให้พร้อมตามขนาดมือผู้ช่วยหัตถการ', qty:'2 คู่', note:'หน่วยจ่ายกลาง / สต๊อกหน่วยงาน', img:'' },
+
+  // หมวด 6
+  { id:'i22', catNo:6, catName:'เครื่องมือแพทย์ประจำจุดทำหัตถการ', name:'เครื่องอัลตร้าซาวน์ (Ultrasound)', detail:'หมายเหตุ: Syringe 20 ml จำนวน 1 อัน (สำหรับทดสอบการดูดเลือดเข้า-ออก) มีบรรจุอยู่ใน Set Venisection แล้ว', qty:'1 เครื่อง', note:'ประจำจุดทำหัตถการ', img:'' }
+];
+
+const State = {
+  page: 'home',
+  items: [],
+  trayImage: '',
+  pins: [],
+  logs: [],
+  checked: {},     // { itemId: true }
+  prepChecked: {}, // { stepId: true }
+  activePinId: null,
+  selectedEditPinId: null,
+  connected: false
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+function toast(msg, type = 'ok') {
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'bad' ? ' bad' : '');
+  el.innerHTML = ico(type === 'bad' ? 'alert' : 'check') + `<span>${esc(msg)}</span>`;
+  $('#toasts').appendChild(el);
+  setTimeout(() => el.remove(), type === 'bad' ? 5000 : 3000);
+}
+
+function setConn(status, text) {
+  $('#connDot').className = 'dot ' + status;
+  $('#connText').textContent = text;
+}
+
+// =========================================================================
+// การเชื่อมต่อ Google Apps Script
+// =========================================================================
+async function callApi(action, data = {}) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, data })
+  });
+  const text = await res.text();
+  let json;
+  try { json = JSON.parse(text); }
+  catch (e) { throw new Error('Apps Script ยังไม่ตอบกลับเป็น JSON (ตรวจสอบการ Deploy)'); }
+  if (!json.ok) throw new Error(json.error || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์');
+  return json;
+}
+
+async function syncFromSheet(silent = false) {
+  setConn('busy', 'กำลังซิงก์ Google Sheet...');
+  try {
+    const res = await callApi('getAll', { defaults: { items: DEFAULT_ITEMS, trayImage: '', pins: [] } });
+    State.items = res.items && res.items.length ? res.items : JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    State.trayImage = res.trayImage || '';
+    State.pins = res.pins || [];
+    State.logs = res.logs || [];
+    State.connected = true;
+    localStorage.setItem(LS_KEY, JSON.stringify({ items: State.items, trayImage: State.trayImage, pins: State.pins, logs: State.logs }));
+    setConn('ok', 'เชื่อมต่อ Google Sheet แล้ว');
+    if (!silent) toast('อัปเดตข้อมูลล่าสุดจาก Google Sheet แล้ว');
+  } catch (err) {
+    State.connected = false;
+    const cached = localStorage.getItem(LS_KEY);
+    if (cached) {
+      const c = JSON.parse(cached);
+      State.items = c.items || JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      State.trayImage = c.trayImage || '';
+      State.pins = c.pins || [];
+      State.logs = c.logs || [];
+    } else {
+      State.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    }
+    setConn('bad', 'โหมดออฟไลน์ (ใช้ข้อมูลในเครื่อง)');
+    if (!silent) toast(err.message, 'bad');
+  }
+  render();
+}
+
+async function saveAllToSheet() {
+  localStorage.setItem(LS_KEY, JSON.stringify({ items: State.items, trayImage: State.trayImage, pins: State.pins, logs: State.logs }));
+  setConn('busy', 'กำลังบันทึก...');
+  try {
+    await callApi('saveAll', { items: State.items, trayImage: State.trayImage, pins: State.pins });
+    setConn('ok', 'บันทึกเข้า Google Sheet แล้ว');
+    toast('บันทึกข้อมูลลง Google Sheet สำเร็จ');
+  } catch (err) {
+    setConn('bad', 'บันทึกออนไลน์ไม่สำเร็จ');
+    toast('บันทึกในเครื่องแล้ว แต่ซิงก์ออนไลน์ไม่ได้: ' + err.message, 'bad');
+  }
+}
+
+// =========================================================================
+// บีบอัดรูปภาพก่อนอัปโหลดขึ้น Google Drive (เร็วและไม่ค้าง)
+// =========================================================================
+function compressImage(file, maxW = 1200, quality = 0.84) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = cv.toDataURL('image/jpeg', quality);
+        resolve(dataUrl);
+      };
+      img.onerror = () => reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('เปิดไฟล์ไม่สำเร็จ'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadToDrive(file, prefix = 'dlc') {
+  const base64 = await compressImage(file, 1400, 0.85);
+  const res = await callApi('uploadImage', {
+    base64,
+    mimeType: 'image/jpeg',
+    fileName: `${prefix}_${Date.now()}.jpg`
+  });
+  return res.url;
+}
+
+// =========================================================================
+// การจัดกลุ่มข้อมูล & การแสดงผล
+// =========================================================================
+function getCategories() {
+  const map = new Map();
+  State.items.forEach(item => {
+    const no = Number(item.catNo) || 1;
+    if (!map.has(no)) map.set(no, { no, name: item.catName || `หมวดที่ ${no}`, items: [] });
+    map.get(no).items.push(item);
+  });
+  return [...map.values()].sort((a, b) => a.no - b.no);
+}
+
+function updateProgressUI() {
+  const total = State.items.length;
+  const done = State.items.filter(i => State.checked[i.id]).length;
+  $('#topProg').textContent = `${done} / ${total} รายการ`;
+  const fill = $('#mainProgFill');
+  const txt = $('#mainProgText');
+  if (fill) fill.style.width = total ? `${Math.round(done / total * 100)}%` : '0%';
+  if (txt) txt.textContent = `เช็กอุปกรณ์แล้ว ${done} จาก ${total} รายการ (${total ? Math.round(done / total * 100) : 0}%)`;
+}
+
+function renderNav() {
+  $$('#nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === State.page));
+  const cats = getCategories();
+  $('#catNav').innerHTML = State.page === 'home'
+    ? cats.map(c => `<a href="#cat-${c.no}"><b>${c.no}.</b><span>${esc(c.name.split('(')[0].trim())}</span></a>`).join('')
+    : '';
+}
+
+function render() {
+  renderNav();
+  updateProgressUI();
+  if (State.page === 'home') {
+    $('#tbKicker').textContent = 'HEMODIALYSIS PROCEDURE CHECKLIST';
+    $('#tbTitle').textContent = 'รายการเตรียมอุปกรณ์ใส่สายสวนหลอดเลือดดำชั่วคราว (DLC)';
+    $('#view').innerHTML = renderHomeView();
+    bindHomeEvents();
+  } else {
+    $('#tbKicker').textContent = 'CONFIGURATION & MEDIA';
+    $('#tbTitle').textContent = 'ตั้งค่ารายการอุปกรณ์ อัปโหลดรูป และจุดชี้ตำแหน่ง';
+    $('#view').innerHTML = renderSettingsView();
+    bindSettingsEvents();
+  }
+  hydrateIcons();
+}
+
+function hydrateIcons() {
+  $$('[data-icon]').forEach(el => {
+    el.innerHTML = ico(el.dataset.icon);
+    el.removeAttribute('data-icon');
+  });
+}
+
+// =========================================================================
+// หน้าหลัก: เช็กลิสต์เตรียมอุปกรณ์ + เตรียมผู้ป่วย + รหัส 71420 + ภาพรวมท้ายหน้า
+// =========================================================================
+function renderHomeView() {
+  const cats = getCategories();
+  const total = State.items.length;
+  const done = State.items.filter(i => State.checked[i.id]).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+
+  let runningIndex = 0;
+
+  return `
+  <section class="hero-t">
+    <div class="ht-k"><span>HEMODIALYSIS UNIT</span><i></i><span>DOUBLE LUMEN CATHETER (DLC)</span></div>
+    <h1>การเตรียมอุปกรณ์ใส่สาย DLC</h1>
+    <div class="ht-th">ตรวจสอบอุปกรณ์ให้ครบถ้วนพร้อมใช้งานข้างเตียง · แตะที่รายการเพื่อเช็กถูก</div>
+    <span class="ht-rule"></span>
+  </section>
+
+  <!-- ส่วนเตรียมผู้ป่วย และ คิดค่าบริการรหัส 71420 -->
+  <section class="protocol-grid">
+    <div class="frame prep-box">${corners()}
+      <div class="prep-head">
+        <span class="prep-badge">PATIENT PREP</span>
+        <h3>ขั้นตอนการเตรียมผู้ป่วยก่อนทำหัตถการ</h3>
+      </div>
+      <div class="prep-steps">
+        <label class="p-step ${State.prepChecked.consent ? 'done' : ''}">
+          <input type="checkbox" data-prep="consent" ${State.prepChecked.consent ? 'checked' : ''}>
+          <div><b>1. เซ็นใบยินยอม</b><small>ให้ผู้ป่วย/ญาติเซ็นใบยินยอมในการทำหัตถการใส่สาย DLC</small></div>
+        </label>
+        <label class="p-step ${State.prepChecked.headboard ? 'done' : ''}">
+          <input type="checkbox" data-prep="headboard" ${State.prepChecked.headboard ? 'checked' : ''}>
+          <div><b>2. ยกหัวเตียงออก</b><small>ถอดพนักหัวเตียงออกเพื่อเปิดพื้นที่ให้แพทย์ทำหัตถการสะดวก</small></div>
+        </label>
+        <label class="p-step ${State.prepChecked.bedheight ? 'done' : ''}">
+          <input type="checkbox" data-prep="bedheight" ${State.prepChecked.bedheight ? 'checked' : ''}>
+          <div><b>3. ปรับระดับเตียงสูง</b><small>ปรับระดับเตียงขึ้นสูงให้อยู่ในระดับเอวของผู้ทำหัตถการ</small></div>
+        </label>
+      </div>
+    </div>
+
+    <div class="frame emr-box">${corners()}
+      <div>
+        <div class="emr-top"><span class="emr-tag">POST-PROCEDURE BILLING</span><span data-icon="doc" style="color:#e2c27a"></span></div>
+        <div class="emr-code">รหัส 71420</div>
+        <p>คิดค่าบริการหัตถการใส่สาย DLC รหัส <b>71420</b> ในระบบ EMR หลังจากที่แพทย์ทำหัตถการเรียบร้อยแล้ว</p>
+      </div>
+      <label class="emr-chk">
+        <input type="checkbox" data-prep="billed71420" ${State.prepChecked.billed71420 ? 'checked' : ''}>
+        <span>คีย์คิดค่าบริการรหัส 71420 เรียบร้อยแล้ว</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- แถบควบคุมและแถบความคืบหน้า -->
+  <div class="toolbar no-print">
+    <div class="prog-bar-wrap">
+      <div class="prog-meta">
+        <span id="mainProgText">เช็กอุปกรณ์แล้ว ${done} จาก ${total} รายการ (${pct}%)</span>
+        <span style="color:var(--green)">${pct === 100 ? '✓ อุปกรณ์ครบพร้อมใช้งาน' : ''}</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="mainProgFill" style="width:${pct}%"></div></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="btnResetChk">${ico('reset')}ล้างการเช็ก</button>
+    <button class="btn btn-ghost btn-sm" onclick="window.print()">${ico('print')}พิมพ์ใบเช็ก</button>
+    <button class="btn btn-gold btn-sm" id="btnSaveLog">${ico('save')}บันทึกผลการเตรียม</button>
+  </div>
+
+  <!-- รายการอุปกรณ์ 1 2 3 4 5 6 -->
+  ${cats.map(cat => {
+    const catDone = cat.items.filter(i => State.checked[i.id]).length;
+    return `
+    <section class="frame cat-sec" id="cat-${cat.no}">${corners()}
+      <div class="cat-head">
+        <div class="cat-no">${cat.no}</div>
+        <h3>${esc(cat.name)}</h3>
+        <span class="cat-cnt">${catDone} / ${cat.items.length}</span>
+      </div>
+      <div class="chk-list">
+        ${cat.items.map(item => {
+          runningIndex++;
+          const isChk = !!State.checked[item.id];
+          return `
+          <div class="chk-row ${isChk ? 'checked' : ''}" data-item-id="${esc(item.id)}">
+            <!-- 1. รูปวงกลม -->
+            <div class="item-thumb" title="รูปตัวอย่างอุปกรณ์">
+              ${item.img ? `<img src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy">` : ico('img')}
+            </div>
+            <!-- 2. กล่องเช็กลิสต์ -->
+            <div class="item-box">
+              <input type="checkbox" ${isChk ? 'checked' : ''} aria-label="เช็ก ${esc(item.name)}">
+            </div>
+            <!-- 3. หมายเลข -->
+            <div class="item-num">${runningIndex}</div>
+            <!-- 4. ชื่ออุปกรณ์ -->
+            <div class="item-main">
+              <div class="item-name">${esc(item.name)}</div>
+              ${item.detail ? `<div class="item-sub">${esc(item.detail)}</div>` : ''}
+            </div>
+            <!-- 5. จำนวน -->
+            <div class="item-qty">${esc(item.qty)}</div>
+            <!-- 6. หมายเหตุ -->
+            <div class="item-note">${item.note ? `<span>${esc(item.note)}</span>` : ''}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </section>`;
+  }).join('')}
+
+  <!-- ท้ายสุด: รูปภาพใหญ่กลางจอ แสดงการจัดเรียงอุปกรณ์ทั้งหมด พร้อมลูกศรชี้รายละเอียด -->
+  <section class="frame tray-sec">${corners()}
+    <div class="tray-head">
+      <div class="kicker">EQUIPMENT LAYOUT & INTERACTIVE GUIDE</div>
+      <h2>ภาพการจัดเรียงอุปกรณ์ใส่สาย DLC ทั้งหมด</h2>
+      <p>นำเมาส์ไปวาง หรือแตะที่จุดหมายเลขบนภาพ เพื่อดูลูกศรชี้รายละเอียดและรูปภาพของอุปกรณ์แต่ละตำแหน่ง</p>
+      ${divider()}
+    </div>
+
+    <div class="tray-stage" id="trayStage">
+      <div class="tray-img-wrap" id="trayImgWrap">
+        ${State.trayImage
+          ? `<img src="${esc(State.trayImage)}" alt="ภาพการจัดเรียงอุปกรณ์ใส่สาย DLC">`
+          : `<div class="tray-empty">
+               <p>ยังไม่ได้อัปโหลดภาพการจัดเรียงอุปกรณ์ทั้งหมด</p>
+               <button class="btn btn-gold btn-sm" data-go-settings="1">${ico('img')}ไปที่หน้าตั้งค่าเพื่ออัปโหลดภาพ</button>
+             </div>`
+        }
+        ${State.trayImage ? State.pins.map((p, idx) => `
+          <button type="button" class="pin ${State.activePinId === p.id ? 'active' : ''}"
+            data-pin-id="${esc(p.id)}" style="left:${p.x}%;top:${p.y}%"
+            aria-label="จุดที่ ${idx + 1}: ${esc(p.title)}">${idx + 1}</button>
+        `).join('') : ''}
+      </div>
+      <div id="pinCardHost"></div>
+    </div>
+  </section>
+  `;
+}
+
+function bindHomeEvents() {
+  // เช็กลิสต์เตรียมผู้ป่วย & รหัส 71420
+  $$('[data-prep]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      State.prepChecked[cb.dataset.prep] = cb.checked;
+      cb.closest('.p-step')?.classList.toggle('done', cb.checked);
+    });
+  });
+
+  // เช็กลิสต์อุปกรณ์แต่ละแถว
+  $$('.chk-row').forEach(row => {
+    row.addEventListener('click', e => {
+      const id = row.dataset.itemId;
+      const cb = row.querySelector('input[type=checkbox]');
+      if (e.target !== cb) cb.checked = !cb.checked;
+      State.checked[id] = cb.checked;
+      row.classList.toggle('checked', cb.checked);
+      updateProgressUI();
+      // อัปเดตตัวเลขหมวด
+      const sec = row.closest('.cat-sec');
+      const totalInCat = sec.querySelectorAll('.chk-row').length;
+      const doneInCat = sec.querySelectorAll('.chk-row.checked').length;
+      sec.querySelector('.cat-cnt').textContent = `${doneInCat} / ${totalInCat}`;
+    });
+  });
+
+  // ล้างการเช็ก
+  $('#btnResetChk')?.addEventListener('click', () => {
+    State.checked = {};
+    State.prepChecked = {};
+    render();
+    toast('ล้างเครื่องหมายเช็กทั้งหมดแล้ว');
+  });
+
+  // บันทึกประวัติลง Google Sheets
+  $('#btnSaveLog')?.addEventListener('click', openSaveLogModal);
+
+  // ปุ่มไปหน้าตั้งค่า
+  $$('[data-go-settings]').forEach(b => b.addEventListener('click', () => { State.page = 'settings'; render(); window.scrollTo(0,0); }));
+
+  // Interactive Pins (Hover & Click)
+  const showPinCard = (pinId) => {
+    const p = State.pins.find(x => x.id === pinId);
+    const host = $('#pinCardHost');
+    if (!p || !host) { if (host) host.innerHTML = ''; return; }
+    State.activePinId = pinId;
+    $$('.pin').forEach(el => el.classList.toggle('active', el.dataset.pinId === pinId));
+
+    const linkedItem = p.itemId ? State.items.find(i => i.id === p.itemId) : null;
+    const title = p.title || (linkedItem ? linkedItem.name : 'รายละเอียดอุปกรณ์');
+    const qty = p.qty || (linkedItem ? linkedItem.qty : '');
+    const desc = p.desc || (linkedItem ? `${linkedItem.detail || ''} ${linkedItem.note ? '(' + linkedItem.note + ')' : ''}` : '');
+    const img = p.img || (linkedItem ? linkedItem.img : '');
+
+    // คำนวณตำแหน่งการ์ดไม่ให้ล้นขอบภาพ
+    const leftPos = p.x > 62 ? `right:${(100 - p.x).toFixed(1)}%` : `left:${Math.max(4, p.x).toFixed(1)}%`;
+    const topPos = p.y > 68 ? `bottom:${(100 - p.y + 5).toFixed(1)}%` : `top:${(p.y + 4).toFixed(1)}%`;
+
+    host.innerHTML = `
+      <div class="pin-card" style="${leftPos};${topPos}">
+        <div class="pin-arrow">${ico('arrow')}<span>ตำแหน่งอุปกรณ์ที่ชี้</span></div>
+        <div class="pin-card-body">
+          ${img ? `<img class="pin-card-img" src="${esc(img)}" alt="${esc(title)}">` : ''}
+          <div>
+            <h4>${esc(title)}</h4>
+            ${qty ? `<span class="p-qty">จำนวน: ${esc(qty)}</span>` : ''}
+            <p>${esc(desc)}</p>
+          </div>
+        </div>
+      </div>`;
+  };
+
+  $$('.pin').forEach(btn => {
+    btn.addEventListener('mouseenter', () => showPinCard(btn.dataset.pinId));
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (State.activePinId === btn.dataset.pinId) {
+        State.activePinId = null;
+        $('#pinCardHost').innerHTML = '';
+        btn.classList.remove('active');
+      } else {
+        showPinCard(btn.dataset.pinId);
+      }
+    });
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.pin') && !e.target.closest('.pin-card')) {
+      State.activePinId = null;
+      const host = $('#pinCardHost');
+      if (host) host.innerHTML = '';
+      $$('.pin.active').forEach(el => el.classList.remove('active'));
+    }
+  });
+}
+
+function openSaveLogModal() {
+  const total = State.items.length;
+  const done = State.items.filter(i => State.checked[i.id]).length;
+  const w = document.createElement('div');
+  w.className = 'modal-wrap';
+  w.innerHTML = `
+    <div class="modal">
+      <div class="m-head"><h3>บันทึกผลการตรวจสอบอุปกรณ์ DLC</h3></div>
+      <div class="m-body">
+        <p style="margin-top:0">ตรวจสอบอุปกรณ์ครบ <b>${done} / ${total} รายการ</b></p>
+        <div class="field"><label>ชื่อผู้ตรวจสอบ / เตรียมอุปกรณ์</label><input class="inp" id="logPreparer" placeholder="ระบุชื่อพยาบาลผู้เตรียม"></div>
+        <div class="field"><label>หมายเหตุเพิ่มเติม (ถ้ามี)</label><input class="inp" id="logNote" placeholder="เช่น เตรียมพร้อมเตียง 3 / รอเบิกเพิ่ม..."></div>
+      </div>
+      <div class="m-foot">
+        <button class="btn btn-line" id="mCancel">ยกเลิก</button>
+        <button class="btn btn-gold" id="mConfirm">${ico('save')}บันทึกเข้า Google Sheet</button>
+      </div>
+    </div>`;
+  $('#modalRoot').appendChild(w);
+  $('#mCancel').onclick = () => w.remove();
+  $('#mConfirm').onclick = async () => {
+    const btn = $('#mConfirm');
+    btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+    try {
+      await callApi('logChecklist', {
+        preparer: $('#logPreparer').value.trim(),
+        checkedCount: done,
+        totalCount: total,
+        note: $('#logNote').value.trim()
+      });
+      toast('บันทึกประวัติการเตรียมอุปกรณ์เรียบร้อย');
+      w.remove();
+    } catch (err) {
+      toast('บันทึกไม่สำเร็จ: ' + err.message, 'bad');
+      btn.disabled = false; btn.textContent = 'บันทึกเข้า Google Sheet';
+    }
+  };
+}
+
+// =========================================================================
+// หน้าตั้งค่า: อัปโหลดรูป จัดการรายการอุปกรณ์ และปรับจุดตำแหน่งชี้บนภาพ
+// =========================================================================
+function renderSettingsView() {
+  const selPin = State.pins.find(p => p.id === State.selectedEditPinId) || null;
+
+  return `
+  <section class="hero-t">
+    <div class="ht-k"><span>SETTINGS & ADMIN</span><i></i><span>GOOGLE DRIVE & SHEETS SYNC</span></div>
+    <h1>ตั้งค่ารายการอุปกรณ์ & ภาพแผนผัง</h1>
+    <div class="ht-th">อัปโหลดรูปตัวอย่างอุปกรณ์ (บันทึกตรงเข้า Google Drive) เพิ่ม/แก้ไขรายการ และกำหนดจุดชี้บนภาพรวม</div>
+    <span class="ht-rule"></span>
+  </section>
+
+  <!-- ลิงก์ด่วนไปยัง Drive และ Sheet -->
+  <div class="toolbar">
+    <a class="btn btn-ghost btn-sm" href="${DRIVE_URL}" target="_blank" rel="noopener">${ico('link')}เปิดโฟลเดอร์ Google Drive</a>
+    <a class="btn btn-ghost btn-sm" href="${SHEET_URL}" target="_blank" rel="noopener">${ico('link')}เปิดฐานข้อมูล Google Sheets</a>
+    <span style="flex:1"></span>
+    <button class="btn btn-gold btn-sm" id="btnSaveAllSettings">${ico('save')}บันทึกการตั้งค่าทั้งหมด</button>
+  </div>
+
+  <!-- 1. จัดการภาพการจัดเรียงอุปกรณ์ทั้งหมด & จุดตำแหน่งชี้ (Interactive Pin Editor) -->
+  <section class="frame set-panel">${corners()}
+    <h3>${ico('pin')}ภาพการจัดเรียงอุปกรณ์ทั้งหมด & จุดตำแหน่งชี้อุปกรณ์</h3>
+    <p class="hint">1) อัปโหลดภาพการจัดเรียงอุปกรณ์ทั้งหมด &nbsp; 2) <b>คลิกบนภาพ</b> เพื่อเพิ่มจุดชี้ใหม่ หรือ <b>ลากจุดหมายเลข</b> เพื่อย้ายตำแหน่งอย่างอิสระ</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px">
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+        ${ico('img')}อัปโหลดภาพการจัดเรียงอุปกรณ์ (เข้า Drive)
+        <input type="file" id="inpTrayFile" accept="image/*" hidden>
+      </label>
+      <span id="trayUploadStatus" style="font-size:13px;color:var(--green);font-weight:600"></span>
+    </div>
+
+    <div class="editor-grid">
+      <div>
+        <div class="edit-canvas" id="editCanvas">
+          ${State.trayImage
+            ? `<img src="${esc(State.trayImage)}" alt="ภาพจัดเรียงอุปกรณ์">
+               ${State.pins.map((p, i) => `
+                 <div class="edit-pin ${State.selectedEditPinId === p.id ? 'sel' : ''}"
+                   data-edit-pin="${esc(p.id)}" style="left:${p.x}%;top:${p.y}%"
+                   title="ลากเพื่อย้ายตำแหน่ง">${i + 1}</div>
+               `).join('')}`
+            : `<div class="tray-empty">ยังไม่มีภาพการจัดเรียงอุปกรณ์ กรุณาอัปโหลดภาพด้านบนก่อน</div>`
+          }
+        </div>
+        ${State.trayImage ? `<small style="color:var(--muted);display:block;margin-top:6px">* คลิกตำแหน่งใดก็ได้บนภาพเพื่อปักหมุดใหม่ · ลากหมุดเพื่อปรับตำแหน่ง X, Y</small>` : ''}
+      </div>
+
+      <div>
+        ${selPin ? `
+          <div class="frame" style="padding:14px 16px;margin-bottom:14px;background:#fffaf0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <b style="font-family:var(--f-head);color:var(--green)">แก้ไขจุดชี้ที่ #${State.pins.findIndex(x => x.id === selPin.id) + 1}</b>
+              <button type="button" class="btn btn-danger btn-sm" id="btnDelPin">${ico('trash')}ลบจุดนี้</button>
+            </div>
+            <div class="field">
+              <label>เชื่อมโยงกับรายการอุปกรณ์ (เลือกเพื่อดึงชื่อและรูปอัตโนมัติ)</label>
+              <select class="inp" id="pinLinkItem">
+                <option value="">-- กำหนดข้อความเอง --</option>
+                ${State.items.map(it => `<option value="${esc(it.id)}" ${selPin.itemId === it.id ? 'selected' : ''}>${esc(it.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>หัวข้อที่แสดงเมื่อชี้</label>
+              <input class="inp" id="pinTitle" value="${esc(selPin.title)}" placeholder="เช่น สาย ABLE 12 Fr">
+            </div>
+            <div class="row2">
+              <div class="field"><label>จำนวน</label><input class="inp" id="pinQty" value="${esc(selPin.qty)}" placeholder="เช่น 1 ชุด"></div>
+              <div class="field"><label>ตำแหน่ง (X% , Y%)</label><input class="inp" value="${selPin.x}% , ${selPin.y}%" disabled></div>
+            </div>
+            <div class="field">
+              <label>รายละเอียดอธิบาย</label>
+              <textarea class="inp" id="pinDesc" rows="2">${esc(selPin.desc)}</textarea>
+            </div>
+            <div class="field">
+              <label>รูปภาพประกอบเฉพาะจุดนี้ (อัปโหลดเข้า Drive)</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <label class="btn btn-line btn-sm" style="cursor:pointer">
+                  ${ico('img')}เลือกรูปอัปโหลด
+                  <input type="file" id="inpPinImg" accept="image/*" hidden>
+                </label>
+                ${selPin.img ? `<img src="${esc(selPin.img)}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid var(--gold)">` : '<small style="color:var(--muted)">ใช้รูปจากรายการอุปกรณ์ที่ผูกไว้</small>'}
+              </div>
+            </div>
+          </div>
+        ` : `<div style="padding:12px;border-radius:10px;background:#fbf6ea;border:1px dashed var(--gold);font-size:13.5px;margin-bottom:12px">คลิกบนภาพด้านซ้ายเพื่อเพิ่มจุดชี้ หรือเลือกจุดด้านล่างเพื่อแก้ไขรายละเอียด</div>`}
+
+        <div class="pin-list">
+          ${State.pins.map((p, i) => `
+            <div class="pin-item-card ${State.selectedEditPinId === p.id ? 'sel' : ''}" data-sel-pin="${esc(p.id)}">
+              <div>
+                <b>#${i + 1} ${esc(p.title || 'ไม่ระบุชื่อ')}</b>
+                <div style="font-size:12px;color:var(--muted)">พิกัด X: ${p.x}% · Y: ${p.y}%</div>
+              </div>
+              <span style="color:var(--green);font-size:13px;font-weight:600">แก้ไข</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. จัดการรายการอุปกรณ์และอัปโหลดรูปวงกลมแต่ละข้อ -->
+  <section class="frame set-panel">${corners()}
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+      <div>
+        <h3 style="margin:0">${ico('check')}รายการอุปกรณ์ใส่สาย DLC (${State.items.length} รายการ)</h3>
+        <p class="hint" style="margin:2px 0 0">อัปโหลดรูปตัวอย่างอุปกรณ์แต่ละข้อ เพิ่มรายการใหม่ หรือแก้ไขจำนวน/หมายเหตุ</p>
+      </div>
+      <button class="btn btn-gold btn-sm" id="btnAddItem">${ico('plus')}เพิ่มรายการอุปกรณ์</button>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th style="width:54px">รูป</th>
+            <th style="width:65px">หมวด</th>
+            <th>ชื่ออุปกรณ์ / รายละเอียด</th>
+            <th style="width:120px">จำนวน</th>
+            <th style="width:160px">หมายเหตุ/แหล่งเบิก</th>
+            <th style="width:110px">จัดการ</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${State.items.map(it => `
+            <tr>
+              <td>
+                <div class="mini-thumb">${it.img ? `<img src="${esc(it.img)}">` : ico('img')}</div>
+              </td>
+              <td>หมวด ${it.catNo}</td>
+              <td>
+                <b>${esc(it.name)}</b>
+                ${it.detail ? `<div style="font-size:12.5px;color:var(--muted)">${esc(it.detail)}</div>` : ''}
+              </td>
+              <td><b>${esc(it.qty)}</b></td>
+              <td style="font-size:13px">${esc(it.note)}</td>
+              <td style="white-space:nowrap">
+                <button class="btn btn-line btn-sm" data-edit-item="${esc(it.id)}" title="แก้ไข/อัปโหลดรูป">${ico('edit')}</button>
+                <button class="btn btn-line btn-sm" data-del-item="${esc(it.id)}" style="color:var(--bad)" title="ลบ">${ico('trash')}</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  `;
+}
+
+function bindSettingsEvents() {
+  // บันทึกทั้งหมดลง Google Sheets
+  $('#btnSaveAllSettings')?.addEventListener('click', saveAllToSheet);
+
+  // อัปโหลดภาพการจัดเรียงอุปกรณ์ทั้งหมด
+  $('#inpTrayFile')?.addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const st = $('#trayUploadStatus');
+    st.textContent = 'กำลังอัปโหลดภาพขึ้น Google Drive...';
+    try {
+      const url = await uploadToDrive(file, 'dlc_tray');
+      State.trayImage = url;
+      st.textContent = 'อัปโหลดสำเร็จ!';
+      await saveAllToSheet();
+      render();
+    } catch (err) {
+      st.textContent = '';
+      toast('อัปโหลดไม่สำเร็จ: ' + err.message, 'bad');
+    }
+  });
+
+  // คลิกบนภาพเพื่อปักหมุดใหม่ + ลากหมุดย้ายตำแหน่งอิสระ
+  const canvas = $('#editCanvas');
+  if (canvas && State.trayImage) {
+    let draggingPin = null;
+    let moved = false;
+
+    canvas.addEventListener('pointerdown', e => {
+      const pinEl = e.target.closest('.edit-pin');
+      if (pinEl) {
+        draggingPin = State.pins.find(p => p.id === pinEl.dataset.editPin);
+        State.selectedEditPinId = draggingPin.id;
+        moved = false;
+        pinEl.setPointerCapture(e.pointerId);
+      }
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!draggingPin) return;
+      moved = true;
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.max(2, Math.min(98, ((e.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(2, Math.min(98, ((e.clientY - rect.top) / rect.height) * 100));
+      draggingPin.x = Math.round(x * 10) / 10;
+      draggingPin.y = Math.round(y * 10) / 10;
+      const pinEl = canvas.querySelector(`[data-edit-pin="${draggingPin.id}"]`);
+      if (pinEl) { pinEl.style.left = draggingPin.x + '%'; pinEl.style.top = draggingPin.y + '%'; }
+    });
+
+    canvas.addEventListener('pointerup', e => {
+      if (draggingPin) {
+        draggingPin = null;
+        render();
+        return;
+      }
+      if (!moved && !e.target.closest('.edit-pin')) {
+        const rect = canvas.getBoundingClientRect();
+        const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10;
+        const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10;
+        const newPin = {
+          id: 'p_' + Date.now().toString(36),
+          x, y,
+          itemId: '',
+          title: 'อุปกรณ์จุดที่ ' + (State.pins.length + 1),
+          qty: '',
+          desc: '',
+          img: ''
+        };
+        State.pins.push(newPin);
+        State.selectedEditPinId = newPin.id;
+        render();
+        toast('เพิ่มจุดชี้ตำแหน่งใหม่แล้ว (กดบันทึกด้านบนเพื่อเก็บลง Sheet)');
+      }
+    });
+  }
+
+  // เลือกจุดชี้จากรายการ
+  $$('[data-sel-pin]').forEach(el => {
+    el.addEventListener('click', () => {
+      State.selectedEditPinId = el.dataset.selPin;
+      render();
+    });
+  });
+
+  // แก้ไขคุณสมบัติจุดชี้ที่เลือกอยู่
+  const selPin = State.pins.find(p => p.id === State.selectedEditPinId);
+  if (selPin) {
+    $('#pinLinkItem')?.addEventListener('change', e => {
+      selPin.itemId = e.target.value;
+      const it = State.items.find(x => x.id === selPin.itemId);
+      if (it) {
+        selPin.title = it.name;
+        selPin.qty = it.qty;
+        selPin.desc = `${it.detail || ''} ${it.note ? '(' + it.note + ')' : ''}`.trim();
+        if (it.img) selPin.img = it.img;
+      }
+      render();
+    });
+    $('#pinTitle')?.addEventListener('input', e => selPin.title = e.target.value);
+    $('#pinQty')?.addEventListener('input', e => selPin.qty = e.target.value);
+    $('#pinDesc')?.addEventListener('input', e => selPin.desc = e.target.value);
+    $('#btnDelPin')?.addEventListener('click', () => {
+      State.pins = State.pins.filter(p => p.id !== selPin.id);
+      State.selectedEditPinId = null;
+      render();
+    });
+    $('#inpPinImg')?.addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      toast('กำลังอัปโหลดรูปจุดชี้ขึ้น Google Drive...');
+      try {
+        selPin.img = await uploadToDrive(file, 'dlc_pin');
+        render();
+        toast('อัปโหลดรูปสำเร็จ');
+      } catch (err) { toast(err.message, 'bad'); }
+    });
+  }
+
+  // เพิ่ม / แก้ไข / ลบ รายการอุปกรณ์
+  $('#btnAddItem')?.addEventListener('click', () => openItemModal(null));
+  $$('[data-edit-item]').forEach(b => b.addEventListener('click', () => {
+    const it = State.items.find(x => x.id === b.dataset.editItem);
+    if (it) openItemModal(it);
+  }));
+  $$('[data-del-item]').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('ต้องการลบรายการอุปกรณ์นี้ใช่หรือไม่?')) return;
+    State.items = State.items.filter(x => x.id !== b.dataset.delItem);
+    await saveAllToSheet();
+    render();
+  }));
+}
+
+function openItemModal(item) {
+  const isNew = !item;
+  const cats = getCategories();
+  let tempImg = item ? item.img : '';
+
+  const w = document.createElement('div');
+  w.className = 'modal-wrap';
+  w.innerHTML = `
+    <div class="modal">
+      <div class="m-head"><h3>${isNew ? 'เพิ่มรายการอุปกรณ์ใหม่' : 'แก้ไขรายการอุปกรณ์'}</h3></div>
+      <div class="m-body">
+        <div class="row2">
+          <div class="field">
+            <label>หมวดหมู่ที่ (1 - 6)</label>
+            <select class="inp" id="mCatNo">
+              ${[1,2,3,4,5,6].map(n => {
+                const found = cats.find(c => c.no === n);
+                return `<option value="${n}" ${(item ? item.catNo : 1) == n ? 'selected' : ''}>หมวด ${n}: ${found ? esc(found.name.slice(0,28)) : ''}</option>`;
+              }).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>จำนวน / ปริมาณ</label>
+            <input class="inp" id="mQty" value="${esc(item ? item.qty : '1 ชุด')}" placeholder="เช่น 1 ชุด, 2 อัน, 1 ขวด">
+          </div>
+        </div>
+        <div class="field">
+          <label>ชื่ออุปกรณ์ *</label>
+          <input class="inp" id="mName" value="${esc(item ? item.name : '')}" placeholder="ระบุชื่ออุปกรณ์">
+        </div>
+        <div class="field">
+          <label>รายละเอียดเพิ่มเติม (ขนาด / วิธีใช้)</label>
+          <input class="inp" id="mDetail" value="${esc(item ? item.detail : '')}" placeholder="เช่น สำหรับใส่บริเวณคอ (IJ / Subclavian)">
+        </div>
+        <div class="field">
+          <label>หมายเหตุ / แหล่งเบิก</label>
+          <input class="inp" id="mNote" value="${esc(item ? item.note : '')}" placeholder="เช่น เบิกจากห้องยา / หน่วยจ่ายกลาง">
+        </div>
+        <div class="field">
+          <label>รูปตัวอย่างอุปกรณ์ (แสดงเป็นรูปวงกลมหน้าข้อ · อัปโหลดเข้า Google Drive)</label>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="item-thumb" id="mPreview">${tempImg ? `<img src="${esc(tempImg)}">` : ico('img')}</div>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+              ${ico('img')}เลือกรูปภาพอัปโหลด
+              <input type="file" id="mFile" accept="image/*" hidden>
+            </label>
+            <span id="mUpStat" style="font-size:13px;color:var(--green)"></span>
+          </div>
+        </div>
+      </div>
+      <div class="m-foot">
+        <button class="btn btn-line" id="mClose">ยกเลิก</button>
+        <button class="btn btn-gold" id="mSave">${ico('save')}บันทึกและซิงก์ Sheet</button>
+      </div>
+    </div>`;
+  $('#modalRoot').appendChild(w);
+
+  $('#mFile').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    $('#mUpStat').textContent = 'กำลังอัปโหลด...';
+    try {
+      tempImg = await uploadToDrive(file, 'dlc_item');
+      $('#mPreview').innerHTML = `<img src="${esc(tempImg)}">`;
+      $('#mUpStat').textContent = 'อัปโหลดเข้า Drive แล้ว';
+    } catch (err) {
+      $('#mUpStat').textContent = '';
+      toast(err.message, 'bad');
+    }
+  });
+
+  $('#mClose').onclick = () => w.remove();
+  $('#mSave').onclick = async () => {
+    const name = $('#mName').value.trim();
+    if (!name) { toast('กรุณาระบุชื่ออุปกรณ์', 'bad'); return; }
+    const catNo = Number($('#mCatNo').value);
+    const catObj = cats.find(c => c.no === catNo);
+    const data = {
+      id: item ? item.id : 'i_' + Date.now().toString(36),
+      catNo,
+      catName: catObj ? catObj.name : `หมวดที่ ${catNo}`,
+      name,
+      detail: $('#mDetail').value.trim(),
+      qty: $('#mQty').value.trim(),
+      note: $('#mNote').value.trim(),
+      img: tempImg
+    };
+    if (isNew) State.items.push(data);
+    else Object.assign(item, data);
+
+    w.remove();
+    await saveAllToSheet();
+    render();
+  };
+}
+
+// =========================================================================
+// Navigation & Boot
+// =========================================================================
+$$('#nav .nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    State.page = btn.dataset.page;
+    document.body.classList.remove('nav-open');
+    render();
+    window.scrollTo(0, 0);
+  });
+});
+
+$('#menuBtn').innerHTML = ico('menu');
+$('#syncBtn').innerHTML = ico('sync');
+$('#menuBtn').onclick = () => document.body.classList.toggle('nav-open');
+$('#scrim').onclick = () => document.body.classList.remove('nav-open');
+$('#syncBtn').onclick = () => syncFromSheet(false);
+
+syncFromSheet(true);
+})();
+</script>
+</body>
+</html>
