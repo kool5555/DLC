@@ -204,7 +204,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cat-cnt{font-size:13px;font-weight:600;color:var(--green);background:var(--green-xl);padding:3px 11px;border-radius:999px}
 
 .chk-list{display:grid;gap:10px}
-/* ลำดับตามคำสั่ง: รูปวงกลม -> กล่องเช็กลิสต์ -> หมายเลข -> ชื่ออุปกรณ์ -> จำนวน -> หมายเหตุ */
 .chk-row{
   display:grid;
   grid-template-columns: 56px 32px 34px minmax(180px, 1.4fr) auto minmax(140px, 1fr);
@@ -494,9 +493,6 @@ table.dt tr:hover td{background:#fbf4e2}
 (function(){
 'use strict';
 
-// =========================================================================
-// การตั้งค่าการเชื่อมต่อของอ้อม (Google Apps Script / Sheet / Drive)
-// =========================================================================
 const API_URL = 'https://script.google.com/macros/s/AKfycbxuBUPsPLEuFjk4vNjo6g2NNE4yP8QkLx9oCdZnBecnHLRgGKFtfyPz_YiRE-UXmwQk/exec';
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1B57kLbUOoBpx3PQJmS7dAyYAso694I94RZSDK-beqVw/edit?usp=sharing';
 const DRIVE_URL = 'https://drive.google.com/drive/folders/1sVB6p1PuS3ua0rZ91QBhXFlePa9aS5Cq';
@@ -524,23 +520,15 @@ const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON
 const corners = () => ['tl','tr','bl','br'].map(c => `<svg class="corner ${c}" viewBox="0 0 140 140"><use href="#orn-corner"/></svg>`).join('');
 const divider = () => `<div class="divider"><svg viewBox="0 0 240 44"><use href="#orn-divider"/></svg></div>`;
 
-// =========================================================================
-// ข้อมูลรายการอุปกรณ์ครบทั้ง 6 หมวดหมู่ (23 รายการ) ตามไฟล์ PDF
-// =========================================================================
 const DEFAULT_ITEMS = [
-  // หมวด 1
   { id:'i1', catNo:1, catName:'ชุดสายสวนหลอดเลือดดำชั่วคราว (เลือกขนาดตามตำแหน่งที่แพทย์ต้องการใส่ จำนวน 1 ชุด)', name:'สาย ABLE 12 Fr ยาว 16 ซม.', detail:'สำหรับใส่บริเวณคอ (Internal Jugular / Subclavian Vein)', qty:'1 ชุด', note:'เบิกจากห้องยา', img:'' },
   { id:'i2', catNo:1, catName:'ชุดสายสวนหลอดเลือดดำชั่วคราว (เลือกขนาดตามตำแหน่งที่แพทย์ต้องการใส่ จำนวน 1 ชุด)', name:'สาย ABLE 12 Fr ยาว 25 ซม.', detail:'สำหรับใส่บริเวณขาหนีบ (Femoral Vein)', qty:'1 ชุด', note:'เบิกจากห้องยา', img:'' },
   { id:'i3', catNo:1, catName:'ชุดสายสวนหลอดเลือดดำชั่วคราว (เลือกขนาดตามตำแหน่งที่แพทย์ต้องการใส่ จำนวน 1 ชุด)', name:'ใบมีดชายธง (บรรจุมาพร้อมในชุด)', detail:'อุปกรณ์เปิดผิวหนังสำหรับสอดสายสวน', qty:'1 อัน', note:'อยู่ใน Set ABLE', img:'' },
   { id:'i4', catNo:1, catName:'ชุดสายสวนหลอดเลือดดำชั่วคราว (เลือกขนาดตามตำแหน่งที่แพทย์ต้องการใส่ จำนวน 1 ชุด)', name:'ไหมเย็บแผลไนลอนเบอร์ 2-0 (บรรจุมาพร้อมในชุด)', detail:'สำหรับเย็บตรึงสายสวนกับผิวหนัง', qty:'1 เส้น', note:'อยู่ใน Set ABLE', img:'' },
-
-  // หมวด 2
   { id:'i5', catNo:2, catName:'ชุดเครื่องมือและวัสดุผ้าปราศจากเชื้อ', name:'SET DLC หรือ SET CUTDOWN / Set Venisection (ผู้ใหญ่)', detail:'ภายในมีเครื่องมือผ่าตัด ถ้วย/แก้วยา ชามรูปไต ผ้าเจาะกลาง ก๊อซ สำลี และ Syringe 20 ml 1 อัน', qty:'1 ชุด', note:'หน่วยจ่ายกลาง / สต๊อกปราศจากเชื้อ', img:'' },
   { id:'i6', catNo:2, catName:'ชุดเครื่องมือและวัสดุผ้าปราศจากเชื้อ', name:'ผ้าสี่เหลี่ยมสเตอร์ไรด์ (สำหรับคลุม Set)', detail:'ใช้ปูคลุมโต๊ะเตรียมอุปกรณ์ปราศจากเชื้อ', qty:'1 ผืน', note:'หน่วยจ่ายกลาง / สต๊อกปราศจากเชื้อ', img:'' },
   { id:'i7', catNo:2, catName:'ชุดเครื่องมือและวัสดุผ้าปราศจากเชื้อ', name:'ผ้าก๊อซปราศจากเชื้อ', detail:'เตรียมเพิ่มจากใน Set กรณีไม่เพียงพอ', qty:'1 ห่อ', note:'หน่วยจ่ายกลาง / สต๊อกปราศจากเชื้อ', img:'' },
   { id:'i8', catNo:2, catName:'ชุดเครื่องมือและวัสดุผ้าปราศจากเชื้อ', name:'ฟิกซูโม่ ยาว 15 cm', detail:'สำหรับปิดทับแผลหลังทำหัตถการเสร็จ', qty:'2 แผ่น', note:'สต๊อกเวชภัณฑ์หน่วยงาน', img:'' },
-
-  // หมวด 3
   { id:'i9', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'Syringe 10 ml (ปราศจากเชื้อ)', detail:'สำหรับดูดน้ำเกลือและไล่สายสวน', qty:'3 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
   { id:'i10', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'Syringe 5 ml (ปราศจากเชื้อ)', detail:'ใช้สำหรับดูดและฉีดยาชาเฉพาะที่ (Lidocaine) จำนวน 6 ml', qty:'1 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
   { id:'i11', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'Syringe 3 ml (ปราศจากเชื้อ)', detail:'ใช้ดูดและผสม Heparin กับ NSS หล่อสายทั้ง 2 ข้าง 1 ml : 1 ml (Hep:NSS) ข้างละ 2 ml', qty:'2 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
@@ -548,18 +536,12 @@ const DEFAULT_ITEMS = [
   { id:'i13', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'เข็มฉีดยาเบอร์ 16', detail:'สำหรับเจาะดูดสารน้ำ/เปิดขวด', qty:'1 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
   { id:'i14', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'เข็มฉีดยาเบอร์ 24', detail:'สำหรับฉีดยาชาและแทงหาหลอดเลือด', qty:'1 อัน', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
   { id:'i15', catNo:3, catName:'กระบอกฉีดยา เข็ม และอุปกรณ์สวมหัวตรวจ', name:'ถุงพลาสติกปราศจากเชื้อสำหรับสวมหัวตรวจอัลตร้าซาวน์', detail:'ป้องกันการปนเปื้อนขณะใช้อัลตร้าซาวน์นำวิถี', qty:'1 ถุง', note:'สต๊อกเวชภัณฑ์สิ้นเปลือง', img:'' },
-
-  // หมวด 4
   { id:'i16', catNo:4, catName:'ยาและน้ำยาที่ใช้', name:'Lidocaine 1-2% (ขวดขนาด 20 ml)', detail:'ใช้ปริมาณ 6 ml สำหรับฉีดยาชาเฉพาะที่', qty:'1 ขวด (ใช้ 6 ml)', note:'ห้องยา / สต๊อกยาหน่วยงาน', img:'' },
   { id:'i17', catNo:4, catName:'ยาและน้ำยาที่ใช้', name:'Heparin 5,000 i.u./ml (ขวดขนาด 5 ml)', detail:'ใช้ปริมาณ 4 ml ผสมหล่อสายหลังทำหัตถการ', qty:'1 ขวด (ใช้ 4 ml)', note:'ห้องยา / สต๊อกยาหน่วยงาน', img:'' },
   { id:'i18', catNo:4, catName:'ยาและน้ำยาที่ใช้', name:'Normal Saline (0.9% NSS) ขนาด 100 ml', detail:'สำหรับหล่อสายและไล่เลือดในสาย', qty:'1 ขวด', note:'ห้องยา / สต๊อกยาหน่วยงาน', img:'' },
   { id:'i19', catNo:4, catName:'ยาและน้ำยาที่ใช้', name:'น้ำยาฆ่าเชื้อ 2% Chlorhexidine in 70% Alcohol (ขวดละ 15 ml)', detail:'ทำความสะอาดผิวหนังก่อน-หลังใส่สาย', qty:'4 ขวด', note:'ห้องยา / สต๊อกยาหน่วยงาน', img:'' },
-
-  // หมวด 5
   { id:'i20', catNo:5, catName:'อุปกรณ์ป้องกันส่วนบุคคล (PPE)', name:'ชุด PPE สำหรับแพทย์', detail:'เสื้อกาวน์ปราศจากเชื้อ (Sterile gown) 1 ตัว, หมวกคลุมผม 1 ใบ, หน้ากากอนามัย (Mask) 1 ชิ้น (จัดชุดพร้อมถุงมือสเตอร์ไรด์)', qty:'1 ชุด', note:'หน่วยจ่ายกลาง / สต๊อกหน่วยงาน', img:'' },
   { id:'i21', catNo:5, catName:'อุปกรณ์ป้องกันส่วนบุคคล (PPE)', name:'ถุงมือปราศจากเชื้อ (Sterile gloves) สำหรับพยาบาล', detail:'เตรียมให้พร้อมตามขนาดมือผู้ช่วยหัตถการ', qty:'2 คู่', note:'หน่วยจ่ายกลาง / สต๊อกหน่วยงาน', img:'' },
-
-  // หมวด 6
   { id:'i22', catNo:6, catName:'เครื่องมือแพทย์ประจำจุดทำหัตถการ', name:'เครื่องอัลตร้าซาวน์ (Ultrasound)', detail:'หมายเหตุ: Syringe 20 ml จำนวน 1 อัน (สำหรับทดสอบการดูดเลือดเข้า-ออก) มีบรรจุอยู่ใน Set Venisection แล้ว', qty:'1 เครื่อง', note:'ประจำจุดทำหัตถการ', img:'' }
 ];
 
@@ -594,7 +576,7 @@ function setConn(status, text) {
 }
 
 // =========================================================================
-// การเชื่อมต่อ Google Apps Script
+// การเชื่อมต่อและ API
 // =========================================================================
 async function callApi(action, data = {}) {
   const res = await fetch(API_URL, {
@@ -641,13 +623,13 @@ async function syncFromSheet(silent = false) {
   render();
 }
 
-async function saveAllToSheet() {
+async function saveAllToSheet(silent = false) {
   localStorage.setItem(LS_KEY, JSON.stringify({ items: State.items, trayImage: State.trayImage, pins: State.pins, logs: State.logs }));
   setConn('busy', 'กำลังบันทึก...');
   try {
-    await callApi('saveAll', { items: State.items, trayImage: State.trayImage, pins: State.pins });
+    const res = await callApi('saveAll', { items: State.items, trayImage: State.trayImage, pins: State.pins });
     setConn('ok', 'บันทึกเข้า Google Sheet แล้ว');
-    toast('บันทึกข้อมูลลง Google Sheet สำเร็จ');
+    if (!silent) toast('บันทึกข้อมูลลง Google Sheet สำเร็จ (' + (res.updatedAt || '') + ')');
   } catch (err) {
     setConn('bad', 'บันทึกออนไลน์ไม่สำเร็จ');
     toast('บันทึกในเครื่องแล้ว แต่ซิงก์ออนไลน์ไม่ได้: ' + err.message, 'bad');
@@ -655,7 +637,7 @@ async function saveAllToSheet() {
 }
 
 // =========================================================================
-// บีบอัดรูปภาพก่อนอัปโหลดขึ้น Google Drive (เร็วและไม่ค้าง)
+// จัดการอัปโหลดไฟล์รูปภาพและบีบอัด
 // =========================================================================
 function compressImage(file, maxW = 1200, quality = 0.84) {
   return new Promise((resolve, reject) => {
@@ -680,14 +662,14 @@ function compressImage(file, maxW = 1200, quality = 0.84) {
   });
 }
 
-async function uploadToDrive(file, prefix = 'dlc') {
+async function uploadToDriveAndSave(file, prefix = 'dlc') {
   const base64 = await compressImage(file, 1400, 0.85);
   const res = await callApi('uploadImage', {
     base64,
     mimeType: 'image/jpeg',
     fileName: `${prefix}_${Date.now()}.jpg`
   });
-  return res.url;
+  return res.url; // คืนค่า Direct Link
 }
 
 // =========================================================================
@@ -746,7 +728,7 @@ function hydrateIcons() {
 }
 
 // =========================================================================
-// หน้าหลัก: เช็กลิสต์เตรียมอุปกรณ์ + เตรียมผู้ป่วย + รหัส 71420 + ภาพรวมท้ายหน้า
+// หน้าหลัก: เช็กลิสต์เตรียมอุปกรณ์
 // =========================================================================
 function renderHomeView() {
   const cats = getCategories();
@@ -800,7 +782,7 @@ function renderHomeView() {
     </div>
   </section>
 
-  <!-- แถบควบคุมและแถบความคืบหน้า -->
+  <!-- แถบควบคุม -->
   <div class="toolbar no-print">
     <div class="prog-bar-wrap">
       <div class="prog-meta">
@@ -814,7 +796,7 @@ function renderHomeView() {
     <button class="btn btn-gold btn-sm" id="btnSaveLog">${ico('save')}บันทึกผลการเตรียม</button>
   </div>
 
-  <!-- รายการอุปกรณ์ 1 2 3 4 5 6 -->
+  <!-- รายการอุปกรณ์ -->
   ${cats.map(cat => {
     const catDone = cat.items.filter(i => State.checked[i.id]).length;
     return `
@@ -855,7 +837,7 @@ function renderHomeView() {
     </section>`;
   }).join('')}
 
-  <!-- ท้ายสุด: รูปภาพใหญ่กลางจอ แสดงการจัดเรียงอุปกรณ์ทั้งหมด พร้อมลูกศรชี้รายละเอียด -->
+  <!-- ภาพรวมท้ายหน้าหลัก -->
   <section class="frame tray-sec">${corners()}
     <div class="tray-head">
       <div class="kicker">EQUIPMENT LAYOUT & INTERACTIVE GUIDE</div>
@@ -886,7 +868,6 @@ function renderHomeView() {
 }
 
 function bindHomeEvents() {
-  // เช็กลิสต์เตรียมผู้ป่วย & รหัส 71420
   $$('[data-prep]').forEach(cb => {
     cb.addEventListener('change', () => {
       State.prepChecked[cb.dataset.prep] = cb.checked;
@@ -894,7 +875,6 @@ function bindHomeEvents() {
     });
   });
 
-  // เช็กลิสต์อุปกรณ์แต่ละแถว
   $$('.chk-row').forEach(row => {
     row.addEventListener('click', e => {
       const id = row.dataset.itemId;
@@ -903,7 +883,6 @@ function bindHomeEvents() {
       State.checked[id] = cb.checked;
       row.classList.toggle('checked', cb.checked);
       updateProgressUI();
-      // อัปเดตตัวเลขหมวด
       const sec = row.closest('.cat-sec');
       const totalInCat = sec.querySelectorAll('.chk-row').length;
       const doneInCat = sec.querySelectorAll('.chk-row.checked').length;
@@ -911,7 +890,6 @@ function bindHomeEvents() {
     });
   });
 
-  // ล้างการเช็ก
   $('#btnResetChk')?.addEventListener('click', () => {
     State.checked = {};
     State.prepChecked = {};
@@ -919,13 +897,10 @@ function bindHomeEvents() {
     toast('ล้างเครื่องหมายเช็กทั้งหมดแล้ว');
   });
 
-  // บันทึกประวัติลง Google Sheets
   $('#btnSaveLog')?.addEventListener('click', openSaveLogModal);
 
-  // ปุ่มไปหน้าตั้งค่า
   $$('[data-go-settings]').forEach(b => b.addEventListener('click', () => { State.page = 'settings'; render(); window.scrollTo(0,0); }));
 
-  // Interactive Pins (Hover & Click)
   const showPinCard = (pinId) => {
     const p = State.pins.find(x => x.id === pinId);
     const host = $('#pinCardHost');
@@ -939,7 +914,6 @@ function bindHomeEvents() {
     const desc = p.desc || (linkedItem ? `${linkedItem.detail || ''} ${linkedItem.note ? '(' + linkedItem.note + ')' : ''}` : '');
     const img = p.img || (linkedItem ? linkedItem.img : '');
 
-    // คำนวณตำแหน่งการ์ดไม่ให้ล้นขอบภาพ
     const leftPos = p.x > 62 ? `right:${(100 - p.x).toFixed(1)}%` : `left:${Math.max(4, p.x).toFixed(1)}%`;
     const topPos = p.y > 68 ? `bottom:${(100 - p.y + 5).toFixed(1)}%` : `top:${(p.y + 4).toFixed(1)}%`;
 
@@ -1021,7 +995,7 @@ function openSaveLogModal() {
 }
 
 // =========================================================================
-// หน้าตั้งค่า: อัปโหลดรูป จัดการรายการอุปกรณ์ และปรับจุดตำแหน่งชี้บนภาพ
+// หน้าตั้งค่า
 // =========================================================================
 function renderSettingsView() {
   const selPin = State.pins.find(p => p.id === State.selectedEditPinId) || null;
@@ -1030,7 +1004,7 @@ function renderSettingsView() {
   <section class="hero-t">
     <div class="ht-k"><span>SETTINGS & ADMIN</span><i></i><span>GOOGLE DRIVE & SHEETS SYNC</span></div>
     <h1>ตั้งค่ารายการอุปกรณ์ & ภาพแผนผัง</h1>
-    <div class="ht-th">อัปโหลดรูปตัวอย่างอุปกรณ์ (บันทึกตรงเข้า Google Drive) เพิ่ม/แก้ไขรายการ และกำหนดจุดชี้บนภาพรวม</div>
+    <div class="ht-th">อัปโหลดรูปตัวอย่างอุปกรณ์ (บันทึกตรงเข้า Google Drive) เพิ่ม/แก้ไขรายการ และกำหนดจุดชี้ตำแหน่ง</div>
     <span class="ht-rule"></span>
   </section>
 
@@ -1039,10 +1013,10 @@ function renderSettingsView() {
     <a class="btn btn-ghost btn-sm" href="${DRIVE_URL}" target="_blank" rel="noopener">${ico('link')}เปิดโฟลเดอร์ Google Drive</a>
     <a class="btn btn-ghost btn-sm" href="${SHEET_URL}" target="_blank" rel="noopener">${ico('link')}เปิดฐานข้อมูล Google Sheets</a>
     <span style="flex:1"></span>
-    <button class="btn btn-gold btn-sm" id="btnSaveAllSettings">${ico('save')}บันทึกการตั้งค่าทั้งหมด</button>
+    <button class="btn btn-gold btn-sm" id="btnSaveAllSettings">${ico('save')}เซฟและอัปเดตลง Sheet ทันที</button>
   </div>
 
-  <!-- 1. จัดการภาพการจัดเรียงอุปกรณ์ทั้งหมด & จุดตำแหน่งชี้ (Interactive Pin Editor) -->
+  <!-- 1. จัดการภาพจัดเรียงและปักหมุด -->
   <section class="frame set-panel">${corners()}
     <h3>${ico('pin')}ภาพการจัดเรียงอุปกรณ์ทั้งหมด & จุดตำแหน่งชี้อุปกรณ์</h3>
     <p class="hint">1) อัปโหลดภาพการจัดเรียงอุปกรณ์ทั้งหมด &nbsp; 2) <b>คลิกบนภาพ</b> เพื่อเพิ่มจุดชี้ใหม่ หรือ <b>ลากจุดหมายเลข</b> เพื่อย้ายตำแหน่งอย่างอิสระ</p>
@@ -1125,7 +1099,7 @@ function renderSettingsView() {
     </div>
   </section>
 
-  <!-- 2. จัดการรายการอุปกรณ์และอัปโหลดรูปวงกลมแต่ละข้อ -->
+  <!-- 2. จัดการรายการอุปกรณ์ -->
   <section class="frame set-panel">${corners()}
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
       <div>
@@ -1174,20 +1148,19 @@ function renderSettingsView() {
 }
 
 function bindSettingsEvents() {
-  // บันทึกทั้งหมดลง Google Sheets
-  $('#btnSaveAllSettings')?.addEventListener('click', saveAllToSheet);
+  $('#btnSaveAllSettings')?.addEventListener('click', () => saveAllToSheet(false));
 
-  // อัปโหลดภาพการจัดเรียงอุปกรณ์ทั้งหมด
   $('#inpTrayFile')?.addEventListener('change', async e => {
     const file = e.target.files[0];
     if (!file) return;
     const st = $('#trayUploadStatus');
-    st.textContent = 'กำลังอัปโหลดภาพขึ้น Google Drive...';
+    st.textContent = 'กำลังอัปโหลดภาพจัดเรียง...';
     try {
-      const url = await uploadToDrive(file, 'dlc_tray');
+      const url = await uploadToDriveAndSave(file, 'dlc_tray');
       State.trayImage = url;
-      st.textContent = 'อัปโหลดสำเร็จ!';
-      await saveAllToSheet();
+      st.textContent = 'อัปโหลดสำเร็จ! กำลังอัปเดตลง Google Sheets...';
+      await saveAllToSheet(true); // เซฟทันที
+      st.textContent = 'อัปโหลดและบันทึกเสร็จสิ้น';
       render();
     } catch (err) {
       st.textContent = '';
@@ -1195,7 +1168,6 @@ function bindSettingsEvents() {
     }
   });
 
-  // คลิกบนภาพเพื่อปักหมุดใหม่ + ลากหมุดย้ายตำแหน่งอิสระ
   const canvas = $('#editCanvas');
   if (canvas && State.trayImage) {
     let draggingPin = null;
@@ -1226,6 +1198,7 @@ function bindSettingsEvents() {
     canvas.addEventListener('pointerup', e => {
       if (draggingPin) {
         draggingPin = null;
+        saveAllToSheet(true); // เซฟอัปเดตพิกัดทันที
         render();
         return;
       }
@@ -1244,13 +1217,13 @@ function bindSettingsEvents() {
         };
         State.pins.push(newPin);
         State.selectedEditPinId = newPin.id;
+        saveAllToSheet(true); // บันทึกลง Sheets อัตโนมัติ
         render();
-        toast('เพิ่มจุดชี้ตำแหน่งใหม่แล้ว (กดบันทึกด้านบนเพื่อเก็บลง Sheet)');
+        toast('เพิ่มจุดชี้ใหม่ & บันทึกลง Sheet สำเร็จ');
       }
     });
   }
 
-  // เลือกจุดชี้จากรายการ
   $$('[data-sel-pin]').forEach(el => {
     el.addEventListener('click', () => {
       State.selectedEditPinId = el.dataset.selPin;
@@ -1258,7 +1231,6 @@ function bindSettingsEvents() {
     });
   });
 
-  // แก้ไขคุณสมบัติจุดชี้ที่เลือกอยู่
   const selPin = State.pins.find(p => p.id === State.selectedEditPinId);
   if (selPin) {
     $('#pinLinkItem')?.addEventListener('change', e => {
@@ -1270,14 +1242,16 @@ function bindSettingsEvents() {
         selPin.desc = `${it.detail || ''} ${it.note ? '(' + it.note + ')' : ''}`.trim();
         if (it.img) selPin.img = it.img;
       }
+      saveAllToSheet(true);
       render();
     });
-    $('#pinTitle')?.addEventListener('input', e => selPin.title = e.target.value);
-    $('#pinQty')?.addEventListener('input', e => selPin.qty = e.target.value);
-    $('#pinDesc')?.addEventListener('input', e => selPin.desc = e.target.value);
+    $('#pinTitle')?.addEventListener('change', e => { selPin.title = e.target.value; saveAllToSheet(true); });
+    $('#pinQty')?.addEventListener('change', e => { selPin.qty = e.target.value; saveAllToSheet(true); });
+    $('#pinDesc')?.addEventListener('change', e => { selPin.desc = e.target.value; saveAllToSheet(true); });
     $('#btnDelPin')?.addEventListener('click', () => {
       State.pins = State.pins.filter(p => p.id !== selPin.id);
       State.selectedEditPinId = null;
+      saveAllToSheet(true);
       render();
     });
     $('#inpPinImg')?.addEventListener('change', async e => {
@@ -1285,14 +1259,14 @@ function bindSettingsEvents() {
       if (!file) return;
       toast('กำลังอัปโหลดรูปจุดชี้ขึ้น Google Drive...');
       try {
-        selPin.img = await uploadToDrive(file, 'dlc_pin');
+        selPin.img = await uploadToDriveAndSave(file, 'dlc_pin');
+        await saveAllToSheet(true); // บันทึกและดึงลิงก์
         render();
-        toast('อัปโหลดรูปสำเร็จ');
+        toast('อัปโหลดและบันทึกจุดชี้ลง Google Sheets สำเร็จ');
       } catch (err) { toast(err.message, 'bad'); }
     });
   }
 
-  // เพิ่ม / แก้ไข / ลบ รายการอุปกรณ์
   $('#btnAddItem')?.addEventListener('click', () => openItemModal(null));
   $$('[data-edit-item]').forEach(b => b.addEventListener('click', () => {
     const it = State.items.find(x => x.id === b.dataset.editItem);
@@ -1301,7 +1275,7 @@ function bindSettingsEvents() {
   $$('[data-del-item]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('ต้องการลบรายการอุปกรณ์นี้ใช่หรือไม่?')) return;
     State.items = State.items.filter(x => x.id !== b.dataset.delItem);
-    await saveAllToSheet();
+    await saveAllToSheet(true);
     render();
   }));
 }
@@ -1368,7 +1342,7 @@ function openItemModal(item) {
     if (!file) return;
     $('#mUpStat').textContent = 'กำลังอัปโหลด...';
     try {
-      tempImg = await uploadToDrive(file, 'dlc_item');
+      tempImg = await uploadToDriveAndSave(file, 'dlc_item');
       $('#mPreview').innerHTML = `<img src="${esc(tempImg)}">`;
       $('#mUpStat').textContent = 'อัปโหลดเข้า Drive แล้ว';
     } catch (err) {
@@ -1397,14 +1371,13 @@ function openItemModal(item) {
     else Object.assign(item, data);
 
     w.remove();
-    await saveAllToSheet();
+    await saveAllToSheet(true); // บันทึกลง Sheets เสมอเมื่อยืนยัน
     render();
+    toast('บันทึกการเปลี่ยนแปลงและอัปเดต Google Sheet แล้ว');
   };
 }
 
-// =========================================================================
-// Navigation & Boot
-// =========================================================================
+// Nav
 $$('#nav .nav-item').forEach(btn => {
   btn.addEventListener('click', () => {
     State.page = btn.dataset.page;
